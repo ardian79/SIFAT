@@ -96,11 +96,11 @@
             tableLayoutDashboard.Name = "tableLayoutDashboard";
             tableLayoutDashboard.RowCount = 6;
             tableLayoutDashboard.RowStyles.Add(new RowStyle(SizeType.Absolute, 60F));
-            tableLayoutDashboard.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
+            tableLayoutDashboard.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             tableLayoutDashboard.RowStyles.Add(new RowStyle(SizeType.Absolute, 120F));
             tableLayoutDashboard.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
             tableLayoutDashboard.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            tableLayoutDashboard.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tableLayoutDashboard.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             tableLayoutDashboard.Size = new Size(1163, 485);
             tableLayoutDashboard.TabIndex = 5;
             panelFilterDashboard.BackColor = Color.Transparent;
@@ -119,7 +119,7 @@
             lblFilterPeriode.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblFilterPeriode.AutoSize = true;
             lblFilterPeriode.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblFilterPeriode.Location = new Point(728, 11);
+            lblFilterPeriode.Location = new Point(708, 11);
             lblFilterPeriode.Name = "lblFilterPeriode";
             lblFilterPeriode.Size = new Size(62, 19);
             lblFilterPeriode.TabIndex = 0;
@@ -128,7 +128,7 @@
             cmbBulanDashboard.Cursor = Cursors.Hand;
             cmbBulanDashboard.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbBulanDashboard.FormattingEnabled = true;
-            cmbBulanDashboard.Location = new Point(798, 8);
+            cmbBulanDashboard.Location = new Point(778, 8);
             cmbBulanDashboard.Name = "cmbBulanDashboard";
             cmbBulanDashboard.Size = new Size(155, 23);
             cmbBulanDashboard.TabIndex = 1;
@@ -136,7 +136,7 @@
             lblTahunDashboard.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblTahunDashboard.AutoSize = true;
             lblTahunDashboard.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTahunDashboard.Location = new Point(970, 11);
+            lblTahunDashboard.Location = new Point(950, 11);
             lblTahunDashboard.Name = "lblTahunDashboard";
             lblTahunDashboard.Size = new Size(51, 19);
             lblTahunDashboard.TabIndex = 2;
@@ -145,9 +145,9 @@
             cmbTahunDashboard.Cursor = Cursors.Hand;
             cmbTahunDashboard.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbTahunDashboard.FormattingEnabled = true;
-            cmbTahunDashboard.Location = new Point(1027, 8);
+            cmbTahunDashboard.Location = new Point(1007, 8);
             cmbTahunDashboard.Name = "cmbTahunDashboard";
-            cmbTahunDashboard.Size = new Size(100, 23);
+            cmbTahunDashboard.Size = new Size(120, 23);
             cmbTahunDashboard.TabIndex = 3;
             cmbTahunDashboard.SelectedIndexChanged += cmbPeriodeDashboard_SelectedIndexChanged;
             // 

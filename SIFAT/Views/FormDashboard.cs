@@ -54,15 +54,12 @@ namespace SIFAT.Views
                 cmbBulanDashboard.SelectedIndex = 0;
 
                 cmbTahunDashboard.Items.Clear();
+                cmbTahunDashboard.Items.Add("Semua Tahun");
                 foreach (int tahun in _controller.GetDaftarTahun())
                 {
                     cmbTahunDashboard.Items.Add(tahun);
                 }
-                if (cmbTahunDashboard.Items.Count > 0)
-                {
-                    cmbTahunDashboard.SelectedIndex = 0;
-                }
-                cmbTahunDashboard.Enabled = false;
+                cmbTahunDashboard.SelectedIndex = 0;
             }
             finally
             {
@@ -74,7 +71,6 @@ namespace SIFAT.Views
         {
             if (_isLoadingFilter) return;
 
-            cmbTahunDashboard.Enabled = cmbBulanDashboard.SelectedIndex > 0;
             LoadData();
         }
 
@@ -87,18 +83,10 @@ namespace SIFAT.Views
                 decimal saldo;
                 List<Keuangan> transaksiList;
 
-                if (cmbBulanDashboard.SelectedIndex > 0 && cmbTahunDashboard.SelectedItem is int tahun)
-                {
-                    int bulan = cmbBulanDashboard.SelectedIndex;
-                    (pemasukan, pengeluaran, saldo) = _controller.GetRingkasanKeuangan(bulan, tahun);
-                    transaksiList = _controller.GetKeuanganByBulan(bulan, tahun);
+                int? bulan = cmbBulanDashboard.SelectedIndex > 0 ? cmbBulanDashboard.SelectedIndex : (int?)null;
+                int? tahun = cmbTahunDashboard.SelectedItem is int t ? t : (int?)null;
 
-                    labelTitlePemasukan.Text = "PEMASUKAN BULANAN";
-                    labelTitlePengeluaran.Text = "PENGELUARAN BULANAN";
-                    labelTitleSaldo.Text = "KAS BULAN INI";
-                    lblRiwayat.Text = $"Transaksi Bulan {cmbBulanDashboard.SelectedItem} {tahun}";
-                }
-                else
+                if (!bulan.HasValue && !tahun.HasValue)
                 {
                     (pemasukan, pengeluaran, saldo) = _controller.GetRingkasanKeuangan();
                     transaksiList = _controller.GetRecentKeuangan(5);
@@ -107,6 +95,33 @@ namespace SIFAT.Views
                     labelTitlePengeluaran.Text = "TOTAL PENGELUARAN";
                     labelTitleSaldo.Text = "SALDO KAS";
                     lblRiwayat.Text = "5 Transaksi Terbaru";
+                }
+                else
+                {
+                    (pemasukan, pengeluaran, saldo) = _controller.GetRingkasanKeuangan(bulan, tahun);
+                    transaksiList = _controller.GetRecentKeuangan(5, bulan, tahun);
+
+                    if (bulan.HasValue && tahun.HasValue)
+                    {
+                        labelTitlePemasukan.Text = "PEMASUKAN BULANAN";
+                        labelTitlePengeluaran.Text = "PENGELUARAN BULANAN";
+                        labelTitleSaldo.Text = "KAS BULAN INI";
+                        lblRiwayat.Text = $"5 Transaksi Terbaru - {cmbBulanDashboard.SelectedItem} {tahun}";
+                    }
+                    else if (!bulan.HasValue && tahun.HasValue)
+                    {
+                        labelTitlePemasukan.Text = $"PEMASUKAN {tahun}";
+                        labelTitlePengeluaran.Text = $"PENGELUARAN {tahun}";
+                        labelTitleSaldo.Text = $"KAS TAHUN {tahun}";
+                        lblRiwayat.Text = $"5 Transaksi Terbaru - Tahun {tahun}";
+                    }
+                    else
+                    {
+                        labelTitlePemasukan.Text = "PEMASUKAN BULANAN";
+                        labelTitlePengeluaran.Text = "PENGELUARAN BULANAN";
+                        labelTitleSaldo.Text = "KAS BULAN INI";
+                        lblRiwayat.Text = $"5 Transaksi Terbaru - Bulan {cmbBulanDashboard.SelectedItem}";
+                    }
                 }
 
                 lblTotalPemasukan.Text = "Rp " + pemasukan.ToString("N0");

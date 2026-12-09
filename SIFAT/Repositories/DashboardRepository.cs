@@ -19,12 +19,12 @@ namespace SIFAT.Repositories
             return GetTotalByKategori("Pengeluaran");
         }
 
-        public decimal GetTotalPemasukan(int bulan, int tahun)
+        public decimal GetTotalPemasukan(int? bulan, int? tahun)
         {
             return GetTotalByKategori("Pemasukan", bulan, tahun);
         }
 
-        public decimal GetTotalPengeluaran(int bulan, int tahun)
+        public decimal GetTotalPengeluaran(int? bulan, int? tahun)
         {
             return GetTotalByKategori("Pengeluaran", bulan, tahun);
         }
@@ -36,16 +36,23 @@ namespace SIFAT.Repositories
             {
                 conn.Open();
                 string query = "SELECT COALESCE(SUM(k.jumlah), 0) FROM keuangan k JOIN jenis_keuangan j ON k.id_jenis_keuangan = j.id WHERE j.kategori = @kategori AND k.is_delete = false";
-                if (bulan.HasValue && tahun.HasValue)
+                if (bulan.HasValue)
                 {
-                    query += " AND EXTRACT(MONTH FROM k.tanggal) = @bulan AND EXTRACT(YEAR FROM k.tanggal) = @tahun";
+                    query += " AND EXTRACT(MONTH FROM k.tanggal) = @bulan";
+                }
+                if (tahun.HasValue)
+                {
+                    query += " AND EXTRACT(YEAR FROM k.tanggal) = @tahun";
                 }
                 using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
                 {
                     cmd.Parameters.AddWithValue("@kategori", kategori);
-                    if (bulan.HasValue && tahun.HasValue)
+                    if (bulan.HasValue)
                     {
                         cmd.Parameters.AddWithValue("@bulan", bulan.Value);
+                    }
+                    if (tahun.HasValue)
+                    {
                         cmd.Parameters.AddWithValue("@tahun", tahun.Value);
                     }
                     object result = cmd.ExecuteScalar();
@@ -60,33 +67,10 @@ namespace SIFAT.Repositories
 
         public List<Keuangan> GetRecentKeuangan(int limit)
         {
-            List<Keuangan> list = new List<Keuangan>();
-            using (NpgsqlConnection conn = Koneksi.GetConnection())
-            {
-                conn.Open();
-                string query = @"SELECT k.id, k.tanggal, j.nama_jenis, j.kategori, k.jumlah, k.keterangan, p.nama_lengkap 
-                         FROM keuangan k 
-                         JOIN jenis_keuangan j ON k.id_jenis_keuangan = j.id 
-                         JOIN pengguna p ON k.id_pengguna = p.id 
-                         WHERE k.is_delete = false 
-                         ORDER BY k.tanggal DESC, k.id DESC 
-                         LIMIT @limit";
-                using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
-                {
-                    cmd.Parameters.AddWithValue("@limit", limit);
-                    using (NpgsqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            list.Add(MapKeuangan(reader));
-                        }
-                    }
-                }
-            }
-            return list;
+            return GetRecentKeuangan(limit, null, null);
         }
 
-        public List<Keuangan> GetKeuanganByBulan(int bulan, int tahun)
+        public List<Keuangan> GetRecentKeuangan(int limit, int? bulan, int? tahun)
         {
             List<Keuangan> list = new List<Keuangan>();
             using (NpgsqlConnection conn = Koneksi.GetConnection())
@@ -96,14 +80,27 @@ namespace SIFAT.Repositories
                          FROM keuangan k 
                          JOIN jenis_keuangan j ON k.id_jenis_keuangan = j.id 
                          JOIN pengguna p ON k.id_pengguna = p.id 
-                         WHERE k.is_delete = false 
-                         AND EXTRACT(MONTH FROM k.tanggal) = @bulan 
-                         AND EXTRACT(YEAR FROM k.tanggal) = @tahun 
-                         ORDER BY k.tanggal DESC, k.id DESC";
+                         WHERE k.is_delete = false";
+                if (bulan.HasValue)
+                {
+                    query += " AND EXTRACT(MONTH FROM k.tanggal) = @bulan";
+                }
+                if (tahun.HasValue)
+                {
+                    query += " AND EXTRACT(YEAR FROM k.tanggal) = @tahun";
+                }
+                query += " ORDER BY k.tanggal DESC, k.id DESC LIMIT @limit";
                 using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
                 {
-                    cmd.Parameters.AddWithValue("@bulan", bulan);
-                    cmd.Parameters.AddWithValue("@tahun", tahun);
+                    if (bulan.HasValue)
+                    {
+                        cmd.Parameters.AddWithValue("@bulan", bulan.Value);
+                    }
+                    if (tahun.HasValue)
+                    {
+                        cmd.Parameters.AddWithValue("@tahun", tahun.Value);
+                    }
+                    cmd.Parameters.AddWithValue("@limit", limit);
                     using (NpgsqlDataReader reader = cmd.ExecuteReader())
                     {
                         while (reader.Read())
