@@ -91,6 +91,11 @@ namespace SIFAT.Controllers
             return _repo.GetAll();
         }
 
+        public List<BudidayaTebu> FilterBudidaya(int? idLahan, string status)
+        {
+            return _repo.GetFiltered(idLahan, status);
+        }
+
         public List<Lahan> GetListLahan()
         {
             return _repoLahan.GetAll();

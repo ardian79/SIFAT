@@ -217,7 +217,7 @@
             dgvLahan.Name = "dgvLahan";
             dgvLahan.ReadOnly = true;
             dgvLahan.RowHeadersWidth = 51;
-            dgvLahan.Size = new Size(1112, 225);
+            dgvLahan.Size = new Size(1112, 292);
             dgvLahan.TabIndex = 2;
             dgvLahan.CellClick += dgvLahan_CellClick;
             // 
@@ -267,7 +267,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoScroll = true;
+            AutoScroll = false;
             BackColor = Color.WhiteSmoke;
             ClientSize = new Size(1160, 488);
             Controls.Add(dgvLahan);

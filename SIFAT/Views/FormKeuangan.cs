@@ -15,6 +15,7 @@ namespace SIFAT.Views
         private readonly KeuanganController _controller = new KeuanganController();
         private readonly Pengguna _userLogin;
         private int _selectedId = 0;
+        private bool _isLoadingFilter = false;
 
         public FormKeuangan(Pengguna user)
         {
@@ -23,11 +24,39 @@ namespace SIFAT.Views
 
             colJumlah.DefaultCellStyle.Format = "N0";
             colTanggal.DefaultCellStyle.Format = "dd/MMM/yyyy";
-            dgvKeuangan.DataBindingComplete += (s, e) => dgvKeuangan.ClearSelection();
+            dgvKeuangan.DataBindingComplete += (s, e) =>
+            {
+                AturTinggiTabel();
+                dgvKeuangan.ClearSelection();
+            };
+            this.Resize += (s, e) => AturTinggiTabel();
 
             _userLogin = user;
 
             LoadComboJenis();
+            LoadFilterKategori();
+            LoadData();
+        }
+
+        private void LoadFilterKategori()
+        {
+            _isLoadingFilter = true;
+            try
+            {
+                cmbFilterKategori.Items.Clear();
+                cmbFilterKategori.Items.AddRange(new string[] { "Semua", "Pemasukan", "Pengeluaran" });
+                cmbFilterKategori.SelectedIndex = 0;
+            }
+            finally
+            {
+                _isLoadingFilter = false;
+            }
+        }
+
+        private void FilterKeuangan_Changed(object sender, EventArgs e)
+        {
+            if (_isLoadingFilter) return;
+
             LoadData();
         }
 
@@ -50,7 +79,8 @@ namespace SIFAT.Views
         {
             try
             {
-                List<Keuangan> list = _controller.GetAllKeuangan();
+                string kategori = cmbFilterKategori.SelectedItem?.ToString() ?? "Semua";
+                List<Keuangan> list = _controller.FilterKeuangan(kategori, txtCariKeuangan.Text);
                 dgvKeuangan.AutoGenerateColumns = false;
                 dgvKeuangan.DataSource = list;
 
@@ -69,21 +99,11 @@ namespace SIFAT.Views
 
         private void AturTinggiTabel()
         {
-            int totalHeight = dgvKeuangan.ColumnHeadersHeight;
-            foreach (DataGridViewRow row in dgvKeuangan.Rows)
-            {
-                if (row.Visible) totalHeight += row.Height;
-            }
-            totalHeight += 2;
-
-            bool hasHScroll = false;
-            foreach (Control c in dgvKeuangan.Controls)
-            {
-                if (c is HScrollBar && c.Visible) { hasHScroll = true; break; }
-            }
-            if (hasHScroll) totalHeight += SystemInformation.HorizontalScrollBarHeight;
-
-            dgvKeuangan.Height = totalHeight;
+            int rowsHeight = dgvKeuangan.Rows.GetRowsHeight(DataGridViewElementStates.Visible);
+            int contentHeight = dgvKeuangan.ColumnHeadersHeight + rowsHeight + 2;
+            int maxHeight = Math.Max(dgvKeuangan.ColumnHeadersHeight + 2, this.ClientSize.Height - dgvKeuangan.Top - 24);
+            dgvKeuangan.ScrollBars = contentHeight > maxHeight ? ScrollBars.Vertical : ScrollBars.None;
+            dgvKeuangan.Height = Math.Min(contentHeight, maxHeight);
         }
 
         private void btnTambahKeuangan_Click(object sender, EventArgs e)

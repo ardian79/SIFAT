@@ -21,7 +21,12 @@ namespace SIFAT.Views
             this.ForeColor = Color.Black;
 
             txtPasswordPengguna.PlaceholderText = "Masukkan password";
-            dgvPengguna.DataBindingComplete += (s, e) => dgvPengguna.ClearSelection();
+            dgvPengguna.DataBindingComplete += (s, e) =>
+            {
+                AturTinggiTabel();
+                dgvPengguna.ClearSelection();
+            };
+            this.Resize += (s, e) => AturTinggiTabel();
 
             LoadData();
         }
@@ -44,21 +49,11 @@ namespace SIFAT.Views
 
         private void AturTinggiTabel()
         {
-            int totalHeight = dgvPengguna.ColumnHeadersHeight;
-            foreach (DataGridViewRow row in dgvPengguna.Rows)
-            {
-                if (row.Visible) totalHeight += row.Height;
-            }
-            totalHeight += 2;
-
-            bool hasHScroll = false;
-            foreach (Control c in dgvPengguna.Controls)
-            {
-                if (c is HScrollBar && c.Visible) { hasHScroll = true; break; }
-            }
-            if (hasHScroll) totalHeight += SystemInformation.HorizontalScrollBarHeight;
-
-            dgvPengguna.Height = totalHeight;
+            int rowsHeight = dgvPengguna.Rows.GetRowsHeight(DataGridViewElementStates.Visible);
+            int contentHeight = dgvPengguna.ColumnHeadersHeight + rowsHeight + 2;
+            int maxHeight = Math.Max(dgvPengguna.ColumnHeadersHeight + 2, this.ClientSize.Height - dgvPengguna.Top - 24);
+            dgvPengguna.ScrollBars = contentHeight > maxHeight ? ScrollBars.Vertical : ScrollBars.None;
+            dgvPengguna.Height = Math.Min(contentHeight, maxHeight);
         }
 
         private void btnTambahPengguna_Click(object sender, EventArgs e)

@@ -219,7 +219,7 @@
             dgvPengguna.Name = "dgvPengguna";
             dgvPengguna.ReadOnly = true;
             dgvPengguna.RowHeadersWidth = 51;
-            dgvPengguna.Size = new Size(1113, 223);
+            dgvPengguna.Size = new Size(1113, 290);
             dgvPengguna.TabIndex = 7;
             dgvPengguna.CellClick += dgvPengguna_CellClick;
             // 
@@ -279,7 +279,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoScroll = true;
+            AutoScroll = false;
             BackColor = Color.WhiteSmoke;
             ClientSize = new Size(1161, 486);
             Controls.Add(panelInputPengguna);

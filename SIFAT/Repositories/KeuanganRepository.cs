@@ -29,6 +29,11 @@ namespace SIFAT.Repositories
 
         public List<Keuangan> GetAll()
         {
+            return GetFiltered(null, null);
+        }
+
+        public List<Keuangan> GetFiltered(string kategori, string keyword)
+        {
             List<Keuangan> list = new List<Keuangan>();
             using (NpgsqlConnection conn = Koneksi.GetConnection())
             {
@@ -38,9 +43,35 @@ namespace SIFAT.Repositories
                                  FROM keuangan k 
                                  JOIN jenis_keuangan j ON k.id_jenis_keuangan = j.id 
                                  JOIN pengguna p ON k.id_pengguna = p.id
-                                 WHERE k.is_delete = false ORDER BY k.tanggal DESC, k.id DESC";
+                                 WHERE k.is_delete = false";
+
+                bool filterKategori = !string.IsNullOrWhiteSpace(kategori) && kategori != "Semua";
+                bool filterKeyword = !string.IsNullOrWhiteSpace(keyword);
+
+                if (filterKategori)
+                {
+                    query += " AND j.kategori = @kategori";
+                }
+
+                if (filterKeyword)
+                {
+                    query += " AND (LOWER(COALESCE(k.keterangan, '')) LIKE LOWER(@keyword) OR LOWER(j.nama_jenis) LIKE LOWER(@keyword))";
+                }
+
+                query += " ORDER BY k.tanggal DESC, k.id DESC";
+
                 using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
                 {
+                    if (filterKategori)
+                    {
+                        cmd.Parameters.AddWithValue("@kategori", kategori);
+                    }
+
+                    if (filterKeyword)
+                    {
+                        cmd.Parameters.AddWithValue("@keyword", $"%{keyword.Trim()}%");
+                    }
+
                     using (NpgsqlDataReader reader = cmd.ExecuteReader())
                     {
                         while (reader.Read())

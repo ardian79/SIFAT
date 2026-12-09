@@ -30,16 +30,16 @@
         {
             tableLayoutLogin = new TableLayoutPanel();
             panelLogin = new Panel();
-            LogoLogin = new PictureBox();
+            picLogoLogin = new PictureBox();
             labelSIFAT = new Label();
-            buttonLogin = new Button();
+            btnMasukLogin = new Button();
             labelPassword = new Label();
             labelUsernameLogin = new Label();
             txtPasswordLogin = new TextBox();
             txtUsernameLogin = new TextBox();
             tableLayoutLogin.SuspendLayout();
             panelLogin.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)LogoLogin).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picLogoLogin).BeginInit();
             SuspendLayout();
             // 
             // tableLayoutLogin
@@ -64,9 +64,9 @@
             // 
             panelLogin.BackColor = Color.FromArgb(30, 41, 59);
             panelLogin.BorderStyle = BorderStyle.FixedSingle;
-            panelLogin.Controls.Add(LogoLogin);
+            panelLogin.Controls.Add(picLogoLogin);
             panelLogin.Controls.Add(labelSIFAT);
-            panelLogin.Controls.Add(buttonLogin);
+            panelLogin.Controls.Add(btnMasukLogin);
             panelLogin.Controls.Add(labelPassword);
             panelLogin.Controls.Add(labelUsernameLogin);
             panelLogin.Controls.Add(txtPasswordLogin);
@@ -78,16 +78,16 @@
             panelLogin.Size = new Size(394, 344);
             panelLogin.TabIndex = 0;
             // 
-            // LogoLogin
+            // picLogoLogin
             // 
-            LogoLogin.BackgroundImageLayout = ImageLayout.None;
-            LogoLogin.Image = Properties.Resources.Logo_Login;
-            LogoLogin.Location = new Point(161, 11);
-            LogoLogin.Name = "LogoLogin";
-            LogoLogin.Size = new Size(70, 70);
-            LogoLogin.SizeMode = PictureBoxSizeMode.Zoom;
-            LogoLogin.TabIndex = 5;
-            LogoLogin.TabStop = false;
+            picLogoLogin.BackgroundImageLayout = ImageLayout.None;
+            picLogoLogin.Image = Properties.Resources.Logo_Login;
+            picLogoLogin.Location = new Point(161, 11);
+            picLogoLogin.Name = "picLogoLogin";
+            picLogoLogin.Size = new Size(70, 70);
+            picLogoLogin.SizeMode = PictureBoxSizeMode.Zoom;
+            picLogoLogin.TabIndex = 5;
+            picLogoLogin.TabStop = false;
             // 
             // labelSIFAT
             // 
@@ -99,17 +99,17 @@
             labelSIFAT.TabIndex = 6;
             labelSIFAT.Text = "SIFAT";
             // 
-            // buttonLogin
+            // btnMasukLogin
             // 
-            buttonLogin.Cursor = Cursors.Hand;
-            buttonLogin.ForeColor = Color.Black;
-            buttonLogin.Location = new Point(144, 294);
-            buttonLogin.Name = "buttonLogin";
-            buttonLogin.Size = new Size(105, 34);
-            buttonLogin.TabIndex = 4;
-            buttonLogin.Text = "Login";
-            buttonLogin.UseVisualStyleBackColor = true;
-            buttonLogin.Click += btnMasukLogin_Click;
+            btnMasukLogin.Cursor = Cursors.Hand;
+            btnMasukLogin.ForeColor = Color.Black;
+            btnMasukLogin.Location = new Point(144, 294);
+            btnMasukLogin.Name = "btnMasukLogin";
+            btnMasukLogin.Size = new Size(105, 34);
+            btnMasukLogin.TabIndex = 4;
+            btnMasukLogin.Text = "Login";
+            btnMasukLogin.UseVisualStyleBackColor = true;
+            btnMasukLogin.Click += btnMasukLogin_Click;
             // 
             // labelPassword
             // 
@@ -152,7 +152,7 @@
             // 
             // FormLogin
             // 
-            AcceptButton = buttonLogin;
+            AcceptButton = btnMasukLogin;
             AutoScaleDimensions = new SizeF(8F, 19F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.LightGray;
@@ -168,7 +168,7 @@
             tableLayoutLogin.ResumeLayout(false);
             panelLogin.ResumeLayout(false);
             panelLogin.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)LogoLogin).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picLogoLogin).EndInit();
             ResumeLayout(false);
         }
 
@@ -180,8 +180,8 @@
         private TextBox txtPasswordLogin;
         private Label labelUsernameLogin;
         private Label labelPassword;
-        private Button buttonLogin;
-        private PictureBox LogoLogin;
+        private Button btnMasukLogin;
+        private PictureBox picLogoLogin;
         private Label labelSIFAT;
     }
 }

@@ -87,6 +87,11 @@ namespace SIFAT.Controllers
             return _repoKeuangan.GetAll();
         }
 
+        public List<Keuangan> FilterKeuangan(string kategori, string keyword)
+        {
+            return _repoKeuangan.GetFiltered(kategori, keyword);
+        }
+
         public List<JenisKeuangan> GetListJenisKeuangan()
         {
             return _repoJenis.GetAll();

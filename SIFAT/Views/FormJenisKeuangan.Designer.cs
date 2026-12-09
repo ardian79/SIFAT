@@ -60,7 +60,7 @@
             dgvJenisKeuangan.Name = "dgvJenisKeuangan";
             dgvJenisKeuangan.ReadOnly = true;
             dgvJenisKeuangan.RowHeadersWidth = 51;
-            dgvJenisKeuangan.Size = new Size(1113, 227);
+            dgvJenisKeuangan.Size = new Size(1113, 294);
             dgvJenisKeuangan.TabIndex = 6;
             dgvJenisKeuangan.CellClick += dgvJenisKeuangan_CellClick;
             // 
@@ -233,7 +233,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoScroll = true;
+            AutoScroll = false;
             BackColor = Color.WhiteSmoke;
             ClientSize = new Size(1161, 490);
             Controls.Add(dgvJenisKeuangan);

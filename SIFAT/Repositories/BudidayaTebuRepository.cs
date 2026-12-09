@@ -30,6 +30,11 @@ namespace SIFAT.Repositories
 
         public List<BudidayaTebu> GetAll()
         {
+            return GetFiltered(null, null);
+        }
+
+        public List<BudidayaTebu> GetFiltered(int? idLahan, string status)
+        {
             List<BudidayaTebu> list = new List<BudidayaTebu>();
             using (NpgsqlConnection conn = Koneksi.GetConnection())
             {
@@ -39,9 +44,35 @@ namespace SIFAT.Repositories
                                  FROM budidaya_tebu b 
                                  JOIN lahan l ON b.id_lahan = l.id 
                                  JOIN pengguna p ON b.id_pengguna = p.id
-                                 WHERE b.is_delete = false ORDER BY b.id DESC";
+                                 WHERE b.is_delete = false";
+
+                bool filterLahan = idLahan.HasValue && idLahan.Value > 0;
+                bool filterStatus = !string.IsNullOrWhiteSpace(status) && status != "Semua Status";
+
+                if (filterLahan)
+                {
+                    query += " AND b.id_lahan = @id_lahan";
+                }
+
+                if (filterStatus)
+                {
+                    query += " AND b.status = @status";
+                }
+
+                query += " ORDER BY b.id DESC";
+
                 using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
                 {
+                    if (filterLahan)
+                    {
+                        cmd.Parameters.AddWithValue("@id_lahan", idLahan.Value);
+                    }
+
+                    if (filterStatus)
+                    {
+                        cmd.Parameters.AddWithValue("@status", status);
+                    }
+
                     using (NpgsqlDataReader reader = cmd.ExecuteReader())
                     {
                         int idxTanam = reader.GetOrdinal("tanggal_tanam");

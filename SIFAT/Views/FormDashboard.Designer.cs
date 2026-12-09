@@ -30,6 +30,11 @@
         {
             lblSelamatDatang = new Label();
             tableLayoutDashboard = new TableLayoutPanel();
+            panelFilterDashboard = new Panel();
+            cmbTahunDashboard = new ComboBox();
+            lblTahunDashboard = new Label();
+            cmbBulanDashboard = new ComboBox();
+            lblFilterPeriode = new Label();
             panelTengah = new Panel();
             panelSaldo = new Panel();
             lblSaldo = new Label();
@@ -53,6 +58,7 @@
             colIdJenisKeuangan = new DataGridViewTextBoxColumn();
             colIsDelete = new DataGridViewTextBoxColumn();
             tableLayoutDashboard.SuspendLayout();
+            panelFilterDashboard.SuspendLayout();
             panelTengah.SuspendLayout();
             panelSaldo.SuspendLayout();
             panelPemasukan.SuspendLayout();
@@ -75,13 +81,14 @@
             // 
             // tableLayoutDashboard
             // 
+            tableLayoutDashboard.AutoScroll = true;
             tableLayoutDashboard.ColumnCount = 3;
             tableLayoutDashboard.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutDashboard.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 744F));
             tableLayoutDashboard.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutDashboard.Controls.Add(lblSelamatDatang, 0, 0);
             tableLayoutDashboard.Controls.Add(panelTengah, 1, 2);
-            tableLayoutDashboard.Controls.Add(lblRiwayat, 0, 3);
+            tableLayoutDashboard.Controls.Add(panelFilterDashboard, 0, 3);
             tableLayoutDashboard.Controls.Add(dgvTransaksiTerbaru, 0, 4);
             tableLayoutDashboard.Dock = DockStyle.Fill;
             tableLayoutDashboard.Location = new Point(0, 0);
@@ -89,13 +96,60 @@
             tableLayoutDashboard.Name = "tableLayoutDashboard";
             tableLayoutDashboard.RowCount = 6;
             tableLayoutDashboard.RowStyles.Add(new RowStyle(SizeType.Absolute, 60F));
-            tableLayoutDashboard.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutDashboard.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
             tableLayoutDashboard.RowStyles.Add(new RowStyle(SizeType.Absolute, 120F));
-            tableLayoutDashboard.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
+            tableLayoutDashboard.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
             tableLayoutDashboard.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            tableLayoutDashboard.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutDashboard.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tableLayoutDashboard.Size = new Size(1163, 485);
             tableLayoutDashboard.TabIndex = 5;
+            panelFilterDashboard.BackColor = Color.Transparent;
+            tableLayoutDashboard.SetColumnSpan(panelFilterDashboard, 3);
+            panelFilterDashboard.Controls.Add(cmbTahunDashboard);
+            panelFilterDashboard.Controls.Add(lblTahunDashboard);
+            panelFilterDashboard.Controls.Add(cmbBulanDashboard);
+            panelFilterDashboard.Controls.Add(lblFilterPeriode);
+            panelFilterDashboard.Controls.Add(lblRiwayat);
+            panelFilterDashboard.Dock = DockStyle.Fill;
+            panelFilterDashboard.Location = new Point(18, 210);
+            panelFilterDashboard.Margin = new Padding(18, 10, 18, 0);
+            panelFilterDashboard.Name = "panelFilterDashboard";
+            panelFilterDashboard.Size = new Size(1127, 38);
+            panelFilterDashboard.TabIndex = 6;
+            lblFilterPeriode.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblFilterPeriode.AutoSize = true;
+            lblFilterPeriode.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblFilterPeriode.Location = new Point(728, 11);
+            lblFilterPeriode.Name = "lblFilterPeriode";
+            lblFilterPeriode.Size = new Size(62, 19);
+            lblFilterPeriode.TabIndex = 0;
+            lblFilterPeriode.Text = "Periode:";
+            cmbBulanDashboard.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            cmbBulanDashboard.Cursor = Cursors.Hand;
+            cmbBulanDashboard.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbBulanDashboard.FormattingEnabled = true;
+            cmbBulanDashboard.Location = new Point(798, 8);
+            cmbBulanDashboard.Name = "cmbBulanDashboard";
+            cmbBulanDashboard.Size = new Size(155, 23);
+            cmbBulanDashboard.TabIndex = 1;
+            cmbBulanDashboard.SelectedIndexChanged += cmbPeriodeDashboard_SelectedIndexChanged;
+            lblTahunDashboard.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblTahunDashboard.AutoSize = true;
+            lblTahunDashboard.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTahunDashboard.Location = new Point(970, 11);
+            lblTahunDashboard.Name = "lblTahunDashboard";
+            lblTahunDashboard.Size = new Size(51, 19);
+            lblTahunDashboard.TabIndex = 2;
+            lblTahunDashboard.Text = "Tahun:";
+            cmbTahunDashboard.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            cmbTahunDashboard.Cursor = Cursors.Hand;
+            cmbTahunDashboard.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbTahunDashboard.FormattingEnabled = true;
+            cmbTahunDashboard.Location = new Point(1027, 8);
+            cmbTahunDashboard.Name = "cmbTahunDashboard";
+            cmbTahunDashboard.Size = new Size(100, 23);
+            cmbTahunDashboard.TabIndex = 3;
+            cmbTahunDashboard.SelectedIndexChanged += cmbPeriodeDashboard_SelectedIndexChanged;
             // 
             // panelTengah
             // 
@@ -210,14 +264,14 @@
             // 
             // lblRiwayat
             // 
-            tableLayoutDashboard.SetColumnSpan(lblRiwayat, 3);
-            lblRiwayat.Dock = DockStyle.Fill;
+            lblRiwayat.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            lblRiwayat.AutoSize = true;
             lblRiwayat.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblRiwayat.Location = new Point(3, 270);
+            lblRiwayat.Location = new Point(0, 7);
             lblRiwayat.Name = "lblRiwayat";
-            lblRiwayat.Padding = new Padding(18, 0, 0, 0);
-            lblRiwayat.Size = new Size(1157, 30);
-            lblRiwayat.TabIndex = 1;
+            lblRiwayat.Padding = new Padding(0);
+            lblRiwayat.Size = new Size(165, 21);
+            lblRiwayat.TabIndex = 4;
             lblRiwayat.Text = "5 Transaksi Terbaru";
             lblRiwayat.TextAlign = ContentAlignment.MiddleLeft;
             // 
@@ -230,8 +284,8 @@
             dgvTransaksiTerbaru.Columns.AddRange(new DataGridViewColumn[] { colTanggal, colNamaJenis, colKategori, colJumlah, colKeterangan, colNamaPengguna, colId, colIdPengguna, colIdJenisKeuangan, colIsDelete });
             tableLayoutDashboard.SetColumnSpan(dgvTransaksiTerbaru, 3);
             dgvTransaksiTerbaru.Dock = DockStyle.Top;
-            dgvTransaksiTerbaru.Location = new Point(18, 315);
-            dgvTransaksiTerbaru.Margin = new Padding(18, 15, 18, 0);
+            dgvTransaksiTerbaru.Location = new Point(18, 254);
+            dgvTransaksiTerbaru.Margin = new Padding(18, 6, 18, 0);
             dgvTransaksiTerbaru.Name = "dgvTransaksiTerbaru";
             dgvTransaksiTerbaru.ReadOnly = true;
             dgvTransaksiTerbaru.RowHeadersWidth = 51;
@@ -334,6 +388,8 @@
             Name = "FormDashboard";
             Text = "FormDashboard";
             tableLayoutDashboard.ResumeLayout(false);
+            panelFilterDashboard.ResumeLayout(false);
+            panelFilterDashboard.PerformLayout();
             panelTengah.ResumeLayout(false);
             panelSaldo.ResumeLayout(false);
             panelSaldo.PerformLayout();
@@ -371,5 +427,10 @@
         private DataGridViewTextBoxColumn colIdJenisKeuangan;
         private DataGridViewTextBoxColumn colIsDelete;
         private Label lblRiwayat;
+        private Panel panelFilterDashboard;
+        private Label lblFilterPeriode;
+        private ComboBox cmbBulanDashboard;
+        private Label lblTahunDashboard;
+        private ComboBox cmbTahunDashboard;
     }
 }

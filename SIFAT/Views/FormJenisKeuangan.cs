@@ -23,7 +23,12 @@ namespace SIFAT.Views
             cmbKategoriJenis.Items.Clear();
             cmbKategoriJenis.Items.AddRange(new string[] { "Pemasukan", "Pengeluaran" });
             cmbKategoriJenis.SelectedIndex = 1;
-            dgvJenisKeuangan.DataBindingComplete += (s, e) => dgvJenisKeuangan.ClearSelection();
+            dgvJenisKeuangan.DataBindingComplete += (s, e) =>
+            {
+                AturTinggiTabel();
+                dgvJenisKeuangan.ClearSelection();
+            };
+            this.Resize += (s, e) => AturTinggiTabel();
 
             LoadData();
         }
@@ -46,21 +51,11 @@ namespace SIFAT.Views
 
         private void AturTinggiTabel()
         {
-            int totalHeight = dgvJenisKeuangan.ColumnHeadersHeight;
-            foreach (DataGridViewRow row in dgvJenisKeuangan.Rows)
-            {
-                if (row.Visible) totalHeight += row.Height;
-            }
-            totalHeight += 2;
-
-            bool hasHScroll = false;
-            foreach (Control c in dgvJenisKeuangan.Controls)
-            {
-                if (c is HScrollBar && c.Visible) { hasHScroll = true; break; }
-            }
-            if (hasHScroll) totalHeight += SystemInformation.HorizontalScrollBarHeight;
-
-            dgvJenisKeuangan.Height = totalHeight;
+            int rowsHeight = dgvJenisKeuangan.Rows.GetRowsHeight(DataGridViewElementStates.Visible);
+            int contentHeight = dgvJenisKeuangan.ColumnHeadersHeight + rowsHeight + 2;
+            int maxHeight = Math.Max(dgvJenisKeuangan.ColumnHeadersHeight + 2, this.ClientSize.Height - dgvJenisKeuangan.Top - 24);
+            dgvJenisKeuangan.ScrollBars = contentHeight > maxHeight ? ScrollBars.Vertical : ScrollBars.None;
+            dgvJenisKeuangan.Height = Math.Min(contentHeight, maxHeight);
         }
 
         private void btnTambahJenisKeuangan_Click(object sender, EventArgs e)

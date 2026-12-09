@@ -41,7 +41,7 @@
             colIsDelete = new DataGridViewTextBoxColumn();
             panelInputKeuangan = new Panel();
             txtKeteranganKeuangan = new TextBox();
-            label1 = new Label();
+            labelKeterangan = new Label();
             cmbJenisKeuangan = new ComboBox();
             dtpTanggalKeuangan = new DateTimePicker();
             btnResetKeuangan = new Button();
@@ -53,8 +53,14 @@
             labelJenisTransaksi = new Label();
             labelTanggal = new Label();
             labelKeuangan = new Label();
+            panelFilterKeuangan = new Panel();
+            txtCariKeuangan = new TextBox();
+            labelCariKeuangan = new Label();
+            cmbFilterKategori = new ComboBox();
+            labelFilterKategori = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvKeuangan).BeginInit();
             panelInputKeuangan.SuspendLayout();
+            panelFilterKeuangan.SuspendLayout();
             SuspendLayout();
             // 
             // dgvKeuangan
@@ -65,12 +71,12 @@
             dgvKeuangan.BackgroundColor = Color.White;
             dgvKeuangan.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvKeuangan.Columns.AddRange(new DataGridViewColumn[] { colTanggal, colNamaJenis, colKategori, colJumlah, colKeterangan, colNamaPengguna, colId, colIdPengguna, colIdJenisKeuangan, colIsDelete });
-            dgvKeuangan.Location = new Point(24, 172);
+            dgvKeuangan.Location = new Point(24, 218);
             dgvKeuangan.Margin = new Padding(3, 2, 3, 2);
             dgvKeuangan.Name = "dgvKeuangan";
             dgvKeuangan.ReadOnly = true;
             dgvKeuangan.RowHeadersWidth = 51;
-            dgvKeuangan.Size = new Size(1113, 225);
+            dgvKeuangan.Size = new Size(1113, 243);
             dgvKeuangan.TabIndex = 8;
             dgvKeuangan.CellClick += dgvKeuangan_CellClick;
             // 
@@ -163,7 +169,7 @@
             panelInputKeuangan.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panelInputKeuangan.BackColor = Color.Transparent;
             panelInputKeuangan.Controls.Add(txtKeteranganKeuangan);
-            panelInputKeuangan.Controls.Add(label1);
+            panelInputKeuangan.Controls.Add(labelKeterangan);
             panelInputKeuangan.Controls.Add(cmbJenisKeuangan);
             panelInputKeuangan.Controls.Add(dtpTanggalKeuangan);
             panelInputKeuangan.Controls.Add(btnResetKeuangan);
@@ -191,15 +197,15 @@
             txtKeteranganKeuangan.Size = new Size(219, 23);
             txtKeteranganKeuangan.TabIndex = 3;
             // 
-            // label1
+            // labelKeterangan
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(677, 15);
-            label1.Name = "label1";
-            label1.Size = new Size(86, 19);
-            label1.TabIndex = 14;
-            label1.Text = "Keterangan";
+            labelKeterangan.AutoSize = true;
+            labelKeterangan.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            labelKeterangan.Location = new Point(677, 15);
+            labelKeterangan.Name = "labelKeterangan";
+            labelKeterangan.Size = new Size(86, 19);
+            labelKeterangan.TabIndex = 14;
+            labelKeterangan.Text = "Keterangan";
             // 
             // cmbJenisKeuangan
             // 
@@ -332,15 +338,60 @@
             labelKeuangan.Size = new Size(298, 30);
             labelKeuangan.TabIndex = 3;
             labelKeuangan.Text = "Manajemen Data Keuangan";
+            panelFilterKeuangan.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            panelFilterKeuangan.BackColor = Color.Transparent;
+            panelFilterKeuangan.Controls.Add(txtCariKeuangan);
+            panelFilterKeuangan.Controls.Add(labelCariKeuangan);
+            panelFilterKeuangan.Controls.Add(cmbFilterKategori);
+            panelFilterKeuangan.Controls.Add(labelFilterKategori);
+            panelFilterKeuangan.Location = new Point(24, 165);
+            panelFilterKeuangan.Margin = new Padding(3, 2, 3, 2);
+            panelFilterKeuangan.Name = "panelFilterKeuangan";
+            panelFilterKeuangan.Size = new Size(1113, 44);
+            panelFilterKeuangan.TabIndex = 9;
+            labelFilterKategori.AutoSize = true;
+            labelFilterKategori.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            labelFilterKategori.Location = new Point(21, 12);
+            labelFilterKategori.Name = "labelFilterKategori";
+            labelFilterKategori.Size = new Size(68, 19);
+            labelFilterKategori.TabIndex = 0;
+            labelFilterKategori.Text = "Kategori:";
+            cmbFilterKategori.Cursor = Cursors.Hand;
+            cmbFilterKategori.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbFilterKategori.FormattingEnabled = true;
+            cmbFilterKategori.Location = new Point(95, 9);
+            cmbFilterKategori.Margin = new Padding(3, 2, 3, 2);
+            cmbFilterKategori.Name = "cmbFilterKategori";
+            cmbFilterKategori.Size = new Size(150, 23);
+            cmbFilterKategori.TabIndex = 1;
+            cmbFilterKategori.SelectedIndexChanged += FilterKeuangan_Changed;
+            labelCariKeuangan.AutoSize = true;
+            labelCariKeuangan.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            labelCariKeuangan.Location = new Point(275, 12);
+            labelCariKeuangan.Name = "labelCariKeuangan";
+            labelCariKeuangan.Size = new Size(38, 19);
+            labelCariKeuangan.TabIndex = 2;
+            labelCariKeuangan.Text = "Cari:";
+            txtCariKeuangan.BackColor = Color.White;
+            txtCariKeuangan.BorderStyle = BorderStyle.FixedSingle;
+            txtCariKeuangan.ForeColor = Color.Black;
+            txtCariKeuangan.Location = new Point(320, 9);
+            txtCariKeuangan.Margin = new Padding(3, 2, 3, 2);
+            txtCariKeuangan.Name = "txtCariKeuangan";
+            txtCariKeuangan.PlaceholderText = "Cari keterangan atau jenis transaksi...";
+            txtCariKeuangan.Size = new Size(280, 23);
+            txtCariKeuangan.TabIndex = 3;
+            txtCariKeuangan.TextChanged += FilterKeuangan_Changed;
             // 
             // FormKeuangan
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoScroll = true;
+            AutoScroll = false;
             BackColor = Color.WhiteSmoke;
             ClientSize = new Size(1161, 485);
             Controls.Add(dgvKeuangan);
+            Controls.Add(panelFilterKeuangan);
             Controls.Add(panelInputKeuangan);
             Controls.Add(labelKeuangan);
             Margin = new Padding(3, 2, 3, 2);
@@ -349,6 +400,8 @@
             ((System.ComponentModel.ISupportInitialize)dgvKeuangan).EndInit();
             panelInputKeuangan.ResumeLayout(false);
             panelInputKeuangan.PerformLayout();
+            panelFilterKeuangan.ResumeLayout(false);
+            panelFilterKeuangan.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -369,7 +422,7 @@
         private DateTimePicker dtpTanggalKeuangan;
         private ComboBox cmbJenisKeuangan;
         private TextBox txtKeteranganKeuangan;
-        private Label label1;
+        private Label labelKeterangan;
         private DataGridViewTextBoxColumn colTanggal;
         private DataGridViewTextBoxColumn colNamaJenis;
         private DataGridViewTextBoxColumn colKategori;
@@ -380,5 +433,10 @@
         private DataGridViewTextBoxColumn colIdPengguna;
         private DataGridViewTextBoxColumn colIdJenisKeuangan;
         private DataGridViewTextBoxColumn colIsDelete;
+        private Panel panelFilterKeuangan;
+        private Label labelFilterKategori;
+        private ComboBox cmbFilterKategori;
+        private Label labelCariKeuangan;
+        private TextBox txtCariKeuangan;
     }
 }

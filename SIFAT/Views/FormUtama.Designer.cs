@@ -37,16 +37,16 @@
             btnLahan = new Button();
             btnBuruh = new Button();
             panelLogo = new Panel();
-            LogoLogin = new PictureBox();
+            picLogo = new PictureBox();
             labelSIFAT = new Label();
-            panel1 = new Panel();
+            panelLogout = new Panel();
             btnLogout = new Button();
             panelKonten = new Panel();
             panelSidebar.SuspendLayout();
             panelMenu.SuspendLayout();
             panelLogo.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)LogoLogin).BeginInit();
-            panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
+            panelLogout.SuspendLayout();
             SuspendLayout();
             // 
             // panelSidebar
@@ -54,7 +54,7 @@
             panelSidebar.BackColor = Color.FromArgb(30, 41, 59);
             panelSidebar.Controls.Add(panelMenu);
             panelSidebar.Controls.Add(panelLogo);
-            panelSidebar.Controls.Add(panel1);
+            panelSidebar.Controls.Add(panelLogout);
             panelSidebar.Dock = DockStyle.Left;
             panelSidebar.Location = new Point(0, 0);
             panelSidebar.Name = "panelSidebar";
@@ -181,7 +181,7 @@
             // 
             // panelLogo
             // 
-            panelLogo.Controls.Add(LogoLogin);
+            panelLogo.Controls.Add(picLogo);
             panelLogo.Controls.Add(labelSIFAT);
             panelLogo.Dock = DockStyle.Top;
             panelLogo.Location = new Point(0, 0);
@@ -189,16 +189,16 @@
             panelLogo.Size = new Size(220, 100);
             panelLogo.TabIndex = 9;
             // 
-            // LogoLogin
+            // picLogo
             // 
-            LogoLogin.BackgroundImageLayout = ImageLayout.None;
-            LogoLogin.Image = Properties.Resources.Logo_Login;
-            LogoLogin.Location = new Point(17, 27);
-            LogoLogin.Name = "LogoLogin";
-            LogoLogin.Size = new Size(50, 46);
-            LogoLogin.SizeMode = PictureBoxSizeMode.Zoom;
-            LogoLogin.TabIndex = 8;
-            LogoLogin.TabStop = false;
+            picLogo.BackgroundImageLayout = ImageLayout.None;
+            picLogo.Image = Properties.Resources.Logo_Login;
+            picLogo.Location = new Point(17, 27);
+            picLogo.Name = "picLogo";
+            picLogo.Size = new Size(50, 46);
+            picLogo.SizeMode = PictureBoxSizeMode.Zoom;
+            picLogo.TabIndex = 8;
+            picLogo.TabStop = false;
             // 
             // labelSIFAT
             // 
@@ -211,14 +211,14 @@
             labelSIFAT.TabIndex = 7;
             labelSIFAT.Text = "SIFAT";
             // 
-            // panel1
+            // panelLogout
             // 
-            panel1.Controls.Add(btnLogout);
-            panel1.Dock = DockStyle.Bottom;
-            panel1.Location = new Point(0, 429);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(220, 60);
-            panel1.TabIndex = 5;
+            panelLogout.Controls.Add(btnLogout);
+            panelLogout.Dock = DockStyle.Bottom;
+            panelLogout.Location = new Point(0, 429);
+            panelLogout.Name = "panelLogout";
+            panelLogout.Size = new Size(220, 60);
+            panelLogout.TabIndex = 5;
             // 
             // btnLogout
             // 
@@ -264,8 +264,8 @@
             panelMenu.ResumeLayout(false);
             panelLogo.ResumeLayout(false);
             panelLogo.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)LogoLogin).EndInit();
-            panel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)picLogo).EndInit();
+            panelLogout.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -274,7 +274,7 @@
         private Panel panelSidebar;
         private Panel panelKonten;
         private Label labelSIFAT;
-        private PictureBox LogoLogin;
+        private PictureBox picLogo;
         private FlowLayoutPanel panelMenu;
         private Panel panelLogo;
         private Button btnDashboard;
@@ -282,7 +282,7 @@
         private Button btnKeuangan;
         private Button btnBudidaya;
         private Button btnLahan;
-        private Panel panel1;
+        private Panel panelLogout;
         private Button btnLogout;
         private Button btnBuruh;
     }

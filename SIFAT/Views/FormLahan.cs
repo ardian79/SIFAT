@@ -21,7 +21,12 @@ namespace SIFAT.Views
             this.ForeColor = Color.Black;
 
             colLuas.DefaultCellStyle.Format = "0.##";
-            dgvLahan.DataBindingComplete += (s, e) => dgvLahan.ClearSelection();
+            dgvLahan.DataBindingComplete += (s, e) =>
+            {
+                AturTinggiTabel();
+                dgvLahan.ClearSelection();
+            };
+            this.Resize += (s, e) => AturTinggiTabel();
 
             LoadData();
         }
@@ -44,21 +49,11 @@ namespace SIFAT.Views
 
         private void AturTinggiTabel()
         {
-            int totalHeight = dgvLahan.ColumnHeadersHeight;
-            foreach (DataGridViewRow row in dgvLahan.Rows)
-            {
-                if (row.Visible) totalHeight += row.Height;
-            }
-            totalHeight += 2;
-
-            bool hasHScroll = false;
-            foreach (Control c in dgvLahan.Controls)
-            {
-                if (c is HScrollBar && c.Visible) { hasHScroll = true; break; }
-            }
-            if (hasHScroll) totalHeight += SystemInformation.HorizontalScrollBarHeight;
-
-            dgvLahan.Height = totalHeight;
+            int rowsHeight = dgvLahan.Rows.GetRowsHeight(DataGridViewElementStates.Visible);
+            int contentHeight = dgvLahan.ColumnHeadersHeight + rowsHeight + 2;
+            int maxHeight = Math.Max(dgvLahan.ColumnHeadersHeight + 2, this.ClientSize.Height - dgvLahan.Top - 24);
+            dgvLahan.ScrollBars = contentHeight > maxHeight ? ScrollBars.Vertical : ScrollBars.None;
+            dgvLahan.Height = Math.Min(contentHeight, maxHeight);
         }
 
         private void btnTambahLahan_Click(object sender, EventArgs e)

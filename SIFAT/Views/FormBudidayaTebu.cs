@@ -15,6 +15,7 @@ namespace SIFAT.Views
         private readonly BudidayaTebuController _controller = new BudidayaTebuController();
         private readonly Pengguna _userLogin;
         private int _selectedId = 0;
+        private bool _isLoadingFilter = false;
 
         public FormBudidayaTebu(Pengguna user)
         {
@@ -24,12 +25,19 @@ namespace SIFAT.Views
             colTglTanam.DefaultCellStyle.Format = "dd/MMM/yyyy";
             colTglPanen.DefaultCellStyle.Format = "dd/MMM/yyyy";
             colJumlah.DefaultCellStyle.Format = "N0";
-            dgvBudidayaTebu.DataBindingComplete += (s, e) => dgvBudidayaTebu.ClearSelection();
+            dgvBudidayaTebu.DataBindingComplete += (s, e) =>
+            {
+                AturTinggiTabel();
+                dgvBudidayaTebu.ClearSelection();
+            };
+            this.Resize += (s, e) => AturTinggiTabel();
 
             _userLogin = user;
 
             LoadComboLahan();
             LoadComboStatus();
+            LoadComboFilterLahan();
+            LoadComboFilterStatus();
             cmbStatusBudidaya.SelectedIndexChanged += cmbStatusBudidaya_SelectedIndexChanged;
             LoadData();
         }
@@ -56,11 +64,60 @@ namespace SIFAT.Views
             cmbStatusBudidaya.SelectedIndex = 0;
         }
 
+        private void LoadComboFilterLahan()
+        {
+            _isLoadingFilter = true;
+            try
+            {
+                List<Lahan> listLahan = new List<Lahan>
+                {
+                    new Lahan { Id = 0, NamaLokasi = "Semua Lahan" }
+                };
+                listLahan.AddRange(_controller.GetListLahan());
+
+                cmbFilterLahan.DisplayMember = "NamaLokasi";
+                cmbFilterLahan.ValueMember = "Id";
+                cmbFilterLahan.DataSource = listLahan;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Gagal memuat filter lahan: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                _isLoadingFilter = false;
+            }
+        }
+
+        private void LoadComboFilterStatus()
+        {
+            _isLoadingFilter = true;
+            try
+            {
+                cmbFilterStatus.Items.Clear();
+                cmbFilterStatus.Items.AddRange(new string[] { "Semua Status", "Masa Tanam", "Panen" });
+                cmbFilterStatus.SelectedIndex = 0;
+            }
+            finally
+            {
+                _isLoadingFilter = false;
+            }
+        }
+
+        private void FilterBudidaya_Changed(object sender, EventArgs e)
+        {
+            if (_isLoadingFilter) return;
+
+            LoadData();
+        }
+
         private void LoadData()
         {
             try
             {
-                List<BudidayaTebu> list = _controller.GetAllBudidaya();
+                int? idLahan = cmbFilterLahan.SelectedValue is int id && id > 0 ? id : (int?)null;
+                string status = cmbFilterStatus.SelectedItem?.ToString() ?? "Semua Status";
+                List<BudidayaTebu> list = _controller.FilterBudidaya(idLahan, status);
                 dgvBudidayaTebu.AutoGenerateColumns = false;
                 dgvBudidayaTebu.DataSource = list;
 
@@ -79,21 +136,11 @@ namespace SIFAT.Views
 
         private void AturTinggiTabel()
         {
-            int totalHeight = dgvBudidayaTebu.ColumnHeadersHeight;
-            foreach (DataGridViewRow row in dgvBudidayaTebu.Rows)
-            {
-                if (row.Visible) totalHeight += row.Height;
-            }
-            totalHeight += 2;
-
-            bool hasHScroll = false;
-            foreach (Control c in dgvBudidayaTebu.Controls)
-            {
-                if (c is HScrollBar && c.Visible) { hasHScroll = true; break; }
-            }
-            if (hasHScroll) totalHeight += SystemInformation.HorizontalScrollBarHeight;
-
-            dgvBudidayaTebu.Height = totalHeight;
+            int rowsHeight = dgvBudidayaTebu.Rows.GetRowsHeight(DataGridViewElementStates.Visible);
+            int contentHeight = dgvBudidayaTebu.ColumnHeadersHeight + rowsHeight + 2;
+            int maxHeight = Math.Max(dgvBudidayaTebu.ColumnHeadersHeight + 2, this.ClientSize.Height - dgvBudidayaTebu.Top - 24);
+            dgvBudidayaTebu.ScrollBars = contentHeight > maxHeight ? ScrollBars.Vertical : ScrollBars.None;
+            dgvBudidayaTebu.Height = Math.Min(contentHeight, maxHeight);
         }
 
         private void chkSudahPanen_CheckedChanged(object sender, EventArgs e)

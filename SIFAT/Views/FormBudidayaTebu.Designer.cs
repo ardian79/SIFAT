@@ -44,7 +44,7 @@
             labelTanggalPanen = new Label();
             chkSudahPanen = new CheckBox();
             cmbStatusBudidaya = new ComboBox();
-            label2 = new Label();
+            labelStatus = new Label();
             cmbLahanBudidaya = new ComboBox();
             dtpTanggalTanam = new DateTimePicker();
             labelTanggalTanam = new Label();
@@ -56,8 +56,14 @@
             labelJumlahTebu = new Label();
             labelPilihLahan = new Label();
             labelBudidayaTebu = new Label();
+            panelFilterBudidaya = new Panel();
+            cmbFilterStatus = new ComboBox();
+            labelFilterStatus = new Label();
+            cmbFilterLahan = new ComboBox();
+            labelFilterLahan = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvBudidayaTebu).BeginInit();
             panelInputBudidayaTebu.SuspendLayout();
+            panelFilterBudidaya.SuspendLayout();
             SuspendLayout();
             // 
             // dgvBudidayaTebu
@@ -68,12 +74,12 @@
             dgvBudidayaTebu.BackgroundColor = Color.White;
             dgvBudidayaTebu.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvBudidayaTebu.Columns.AddRange(new DataGridViewColumn[] { colLokasi, colTglTanam, colTglPanen, colJumlah, colStatus, colNamaPengguna, colId, colIdLahan, colIdPengguna, colIsDelete });
-            dgvBudidayaTebu.Location = new Point(24, 248);
+            dgvBudidayaTebu.Location = new Point(24, 292);
             dgvBudidayaTebu.Margin = new Padding(3, 2, 3, 2);
             dgvBudidayaTebu.Name = "dgvBudidayaTebu";
             dgvBudidayaTebu.ReadOnly = true;
             dgvBudidayaTebu.RowHeadersWidth = 51;
-            dgvBudidayaTebu.Size = new Size(1114, 135);
+            dgvBudidayaTebu.Size = new Size(1114, 169);
             dgvBudidayaTebu.TabIndex = 10;
             dgvBudidayaTebu.CellClick += dgvBudidayaTebu_CellClick;
             // 
@@ -169,7 +175,7 @@
             panelInputBudidayaTebu.Controls.Add(labelTanggalPanen);
             panelInputBudidayaTebu.Controls.Add(chkSudahPanen);
             panelInputBudidayaTebu.Controls.Add(cmbStatusBudidaya);
-            panelInputBudidayaTebu.Controls.Add(label2);
+            panelInputBudidayaTebu.Controls.Add(labelStatus);
             panelInputBudidayaTebu.Controls.Add(cmbLahanBudidaya);
             panelInputBudidayaTebu.Controls.Add(dtpTanggalTanam);
             panelInputBudidayaTebu.Controls.Add(labelTanggalTanam);
@@ -229,15 +235,15 @@
             cmbStatusBudidaya.Size = new Size(176, 23);
             cmbStatusBudidaya.TabIndex = 2;
             // 
-            // label2
+            // labelStatus
             // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(408, 16);
-            label2.Name = "label2";
-            label2.Size = new Size(49, 19);
-            label2.TabIndex = 16;
-            label2.Text = "Status";
+            labelStatus.AutoSize = true;
+            labelStatus.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            labelStatus.Location = new Point(408, 16);
+            labelStatus.Name = "labelStatus";
+            labelStatus.Size = new Size(49, 19);
+            labelStatus.TabIndex = 16;
+            labelStatus.Text = "Status";
             // 
             // cmbLahanBudidaya
             // 
@@ -370,15 +376,59 @@
             labelBudidayaTebu.Size = new Size(348, 30);
             labelBudidayaTebu.TabIndex = 6;
             labelBudidayaTebu.Text = "Manajemen Data Budidaya Tebu";
+            panelFilterBudidaya.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            panelFilterBudidaya.BackColor = Color.Transparent;
+            panelFilterBudidaya.Controls.Add(cmbFilterStatus);
+            panelFilterBudidaya.Controls.Add(labelFilterStatus);
+            panelFilterBudidaya.Controls.Add(cmbFilterLahan);
+            panelFilterBudidaya.Controls.Add(labelFilterLahan);
+            panelFilterBudidaya.Location = new Point(24, 240);
+            panelFilterBudidaya.Margin = new Padding(3, 2, 3, 2);
+            panelFilterBudidaya.Name = "panelFilterBudidaya";
+            panelFilterBudidaya.Size = new Size(1114, 44);
+            panelFilterBudidaya.TabIndex = 11;
+            labelFilterLahan.AutoSize = true;
+            labelFilterLahan.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            labelFilterLahan.Location = new Point(21, 12);
+            labelFilterLahan.Name = "labelFilterLahan";
+            labelFilterLahan.Size = new Size(88, 19);
+            labelFilterLahan.TabIndex = 0;
+            labelFilterLahan.Text = "Filter Lahan:";
+            cmbFilterLahan.Cursor = Cursors.Hand;
+            cmbFilterLahan.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbFilterLahan.FormattingEnabled = true;
+            cmbFilterLahan.Location = new Point(115, 9);
+            cmbFilterLahan.Margin = new Padding(3, 2, 3, 2);
+            cmbFilterLahan.Name = "cmbFilterLahan";
+            cmbFilterLahan.Size = new Size(190, 23);
+            cmbFilterLahan.TabIndex = 1;
+            cmbFilterLahan.SelectedIndexChanged += FilterBudidaya_Changed;
+            labelFilterStatus.AutoSize = true;
+            labelFilterStatus.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            labelFilterStatus.Location = new Point(335, 12);
+            labelFilterStatus.Name = "labelFilterStatus";
+            labelFilterStatus.Size = new Size(92, 19);
+            labelFilterStatus.TabIndex = 2;
+            labelFilterStatus.Text = "Filter Status:";
+            cmbFilterStatus.Cursor = Cursors.Hand;
+            cmbFilterStatus.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbFilterStatus.FormattingEnabled = true;
+            cmbFilterStatus.Location = new Point(435, 9);
+            cmbFilterStatus.Margin = new Padding(3, 2, 3, 2);
+            cmbFilterStatus.Name = "cmbFilterStatus";
+            cmbFilterStatus.Size = new Size(160, 23);
+            cmbFilterStatus.TabIndex = 3;
+            cmbFilterStatus.SelectedIndexChanged += FilterBudidaya_Changed;
             // 
             // FormBudidayaTebu
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoScroll = true;
+            AutoScroll = false;
             BackColor = Color.WhiteSmoke;
             ClientSize = new Size(1162, 485);
             Controls.Add(dgvBudidayaTebu);
+            Controls.Add(panelFilterBudidaya);
             Controls.Add(panelInputBudidayaTebu);
             Controls.Add(labelBudidayaTebu);
             Margin = new Padding(3, 2, 3, 2);
@@ -387,6 +437,8 @@
             ((System.ComponentModel.ISupportInitialize)dgvBudidayaTebu).EndInit();
             panelInputBudidayaTebu.ResumeLayout(false);
             panelInputBudidayaTebu.PerformLayout();
+            panelFilterBudidaya.ResumeLayout(false);
+            panelFilterBudidaya.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -407,7 +459,7 @@
         private Label labelTanggalTanam;
         private Label labelBudidayaTebu;
         private ComboBox cmbStatusBudidaya;
-        private Label label2;
+        private Label labelStatus;
         private CheckBox chkSudahPanen;
         private DateTimePicker dtpTanggalPanen;
         private Label labelTanggalPanen;
@@ -421,5 +473,10 @@
         private DataGridViewTextBoxColumn colIdLahan;
         private DataGridViewTextBoxColumn colIdPengguna;
         private DataGridViewTextBoxColumn colIsDelete;
+        private Panel panelFilterBudidaya;
+        private Label labelFilterLahan;
+        private ComboBox cmbFilterLahan;
+        private Label labelFilterStatus;
+        private ComboBox cmbFilterStatus;
     }
 }

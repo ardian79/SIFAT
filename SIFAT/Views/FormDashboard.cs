@@ -14,6 +14,7 @@ namespace SIFAT.Views
     {
         private readonly DashboardController _controller = new DashboardController();
         private readonly Pengguna _userLogin;
+        private bool _isLoadingFilter = false;
 
         public FormDashboard(Pengguna user)
         {
@@ -34,6 +35,46 @@ namespace SIFAT.Views
                 dgvTransaksiTerbaru.ClearSelection();
             };
 
+            LoadFilterPeriode();
+            LoadData();
+        }
+
+        private void LoadFilterPeriode()
+        {
+            _isLoadingFilter = true;
+            try
+            {
+                cmbBulanDashboard.Items.Clear();
+                cmbBulanDashboard.Items.AddRange(new string[]
+                {
+                    "Semua Bulan",
+                    "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+                    "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+                });
+                cmbBulanDashboard.SelectedIndex = 0;
+
+                cmbTahunDashboard.Items.Clear();
+                foreach (int tahun in _controller.GetDaftarTahun())
+                {
+                    cmbTahunDashboard.Items.Add(tahun);
+                }
+                if (cmbTahunDashboard.Items.Count > 0)
+                {
+                    cmbTahunDashboard.SelectedIndex = 0;
+                }
+                cmbTahunDashboard.Enabled = false;
+            }
+            finally
+            {
+                _isLoadingFilter = false;
+            }
+        }
+
+        private void cmbPeriodeDashboard_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_isLoadingFilter) return;
+
+            cmbTahunDashboard.Enabled = cmbBulanDashboard.SelectedIndex > 0;
             LoadData();
         }
 
@@ -41,15 +82,39 @@ namespace SIFAT.Views
         {
             try
             {
-                (decimal pemasukan, decimal pengeluaran, decimal saldo) = _controller.GetRingkasanKeuangan();
+                decimal pemasukan;
+                decimal pengeluaran;
+                decimal saldo;
+                List<Keuangan> transaksiList;
+
+                if (cmbBulanDashboard.SelectedIndex > 0 && cmbTahunDashboard.SelectedItem is int tahun)
+                {
+                    int bulan = cmbBulanDashboard.SelectedIndex;
+                    (pemasukan, pengeluaran, saldo) = _controller.GetRingkasanKeuangan(bulan, tahun);
+                    transaksiList = _controller.GetKeuanganByBulan(bulan, tahun);
+
+                    labelTitlePemasukan.Text = "PEMASUKAN BULANAN";
+                    labelTitlePengeluaran.Text = "PENGELUARAN BULANAN";
+                    labelTitleSaldo.Text = "KAS BULAN INI";
+                    lblRiwayat.Text = $"Transaksi Bulan {cmbBulanDashboard.SelectedItem} {tahun}";
+                }
+                else
+                {
+                    (pemasukan, pengeluaran, saldo) = _controller.GetRingkasanKeuangan();
+                    transaksiList = _controller.GetRecentKeuangan(5);
+
+                    labelTitlePemasukan.Text = "TOTAL PEMASUKAN";
+                    labelTitlePengeluaran.Text = "TOTAL PENGELUARAN";
+                    labelTitleSaldo.Text = "SALDO KAS";
+                    lblRiwayat.Text = "5 Transaksi Terbaru";
+                }
 
                 lblTotalPemasukan.Text = "Rp " + pemasukan.ToString("N0");
                 lblTotalPengeluaran.Text = "Rp " + pengeluaran.ToString("N0");
                 lblSaldo.Text = "Rp " + saldo.ToString("N0");
 
-                List<Keuangan> recentList = _controller.GetRecentKeuangan(5);
                 dgvTransaksiTerbaru.AutoGenerateColumns = false;
-                dgvTransaksiTerbaru.DataSource = recentList;
+                dgvTransaksiTerbaru.DataSource = transaksiList;
 
                 if (dgvTransaksiTerbaru.Columns["colNamaPengguna"] != null)
                 {
