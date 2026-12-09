@@ -12,6 +12,8 @@ namespace SIFAT.Views
 {
     public partial class FormLogin : Form
     {
+        private readonly AuthenticationController _authController = new AuthenticationController();
+
         public FormLogin()
         {
             InitializeComponent();
@@ -33,8 +35,7 @@ namespace SIFAT.Views
         {
             try
             {
-                AuthenticationController auth = new AuthenticationController();
-                string pesan = auth.Login(txtUsernameLogin.Text.Trim(), txtPasswordLogin.Text, out Pengguna userLogin);
+                string pesan = _authController.Login(txtUsernameLogin.Text.Trim(), txtPasswordLogin.Text, out Pengguna userLogin);
 
                 if (pesan == "OK")
                 {

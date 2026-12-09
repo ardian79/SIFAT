@@ -44,6 +44,8 @@ namespace SIFAT.Repositories
                 {
                     using (NpgsqlDataReader reader = cmd.ExecuteReader())
                     {
+                        int idxTanam = reader.GetOrdinal("tanggal_tanam");
+                        int idxPanen = reader.GetOrdinal("tanggal_panen");
                         while (reader.Read())
                         {
                             list.Add(new BudidayaTebu
@@ -51,8 +53,8 @@ namespace SIFAT.Repositories
                                 Id = Convert.ToInt32(reader["id"]),
                                 IdLahan = Convert.ToInt32(reader["id_lahan"]),
                                 IdPengguna = Convert.ToInt32(reader["id_pengguna"]),
-                                TanggalTanam = DateTime.Parse(reader["tanggal_tanam"].ToString()),
-                                TanggalPanen = reader["tanggal_panen"] == DBNull.Value ? (DateTime?)null : DateTime.Parse(reader["tanggal_panen"].ToString()),
+                                TanggalTanam = reader.GetDateTime(idxTanam),
+                                TanggalPanen = reader.IsDBNull(idxPanen) ? (DateTime?)null : reader.GetDateTime(idxPanen),
                                 JumlahTebu = Convert.ToInt32(reader["jumlah_tebu"]),
                                 Status = reader["status"].ToString(),
                                 NamaLokasi = reader["nama_lokasi"].ToString(),

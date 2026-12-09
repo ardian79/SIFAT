@@ -12,18 +12,16 @@ namespace SIFAT.Views
 {
     public partial class FormPengguna : Form
     {
-        private PenggunaController _controller = new PenggunaController();
+        private readonly PenggunaController _controller = new PenggunaController();
         private int _selectedId = 0;
 
         public FormPengguna()
         {
             InitializeComponent();
-            this.TopLevel = false;
-            this.FormBorderStyle = FormBorderStyle.None;
-            this.Dock = DockStyle.Fill;
             this.ForeColor = Color.Black;
 
             txtPasswordPengguna.PlaceholderText = "Masukkan password";
+            dgvPengguna.DataBindingComplete += (s, e) => dgvPengguna.ClearSelection();
 
             LoadData();
         }
@@ -32,7 +30,7 @@ namespace SIFAT.Views
         {
             try
             {
-                List<Pengguna> list = _controller.GetAllBuruh();
+                List<BuruhTani> list = _controller.GetAllBuruh();
                 dgvPengguna.AutoGenerateColumns = false;
                 dgvPengguna.DataSource = list;
 
@@ -72,7 +70,7 @@ namespace SIFAT.Views
                 {
                     MessageBox.Show("Akun buruh tani berhasil dibuat!", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     LoadData();
-                    btnResetPengguna_Click(null, null);
+                    ResetForm();
                 }
                 else
                 {
@@ -100,7 +98,7 @@ namespace SIFAT.Views
                 {
                     MessageBox.Show("Data akun buruh tani berhasil diubah!", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     LoadData();
-                    btnResetPengguna_Click(null, null);
+                    ResetForm();
                 }
                 else
                 {
@@ -129,7 +127,7 @@ namespace SIFAT.Views
                     _controller.NonaktifkanBuruh(_selectedId);
                     MessageBox.Show("Akun buruh tani berhasil dinonaktifkan!", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     LoadData();
-                    btnResetPengguna_Click(null, null);
+                    ResetForm();
                 }
                 catch (Exception ex)
                 {
@@ -139,6 +137,11 @@ namespace SIFAT.Views
         }
 
         private void btnResetPengguna_Click(object sender, EventArgs e)
+        {
+            ResetForm();
+        }
+
+        private void ResetForm()
         {
             _selectedId = 0;
             txtNamaLengkapPengguna.Clear();

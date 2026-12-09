@@ -8,7 +8,15 @@ namespace SIFAT.Controllers
 {
     public class DashboardController
     {
-        private DashboardRepository _repo = new DashboardRepository();
+        private readonly DashboardRepository _repo = new DashboardRepository();
+
+        public (decimal Pemasukan, decimal Pengeluaran, decimal Saldo) GetRingkasanKeuangan()
+        {
+            decimal pemasukan = _repo.GetTotalPemasukan();
+            decimal pengeluaran = _repo.GetTotalPengeluaran();
+            decimal saldo = pemasukan - pengeluaran;
+            return (pemasukan, pengeluaran, saldo);
+        }
 
         public decimal GetTotalPemasukan()
         {

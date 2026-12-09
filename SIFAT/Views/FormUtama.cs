@@ -11,7 +11,7 @@ namespace SIFAT.Views
 {
     public partial class FormUtama : Form
     {
-        private Pengguna _userLogin;
+        private readonly Pengguna _userLogin;
         private Form _formAktif;
 
         public bool IsLogout { get; private set; } = false;

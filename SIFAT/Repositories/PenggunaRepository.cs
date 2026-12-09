@@ -15,7 +15,7 @@ namespace SIFAT.Repositories
             using (NpgsqlConnection conn = Koneksi.GetConnection())
             {
                 conn.Open();
-                string query = "SELECT id, username, password, nama_lengkap, role FROM pengguna WHERE username = @username AND password = @password AND is_delete = false";
+                string query = "SELECT id, username, nama_lengkap, role FROM pengguna WHERE LOWER(username) = LOWER(@username) AND password = @password AND is_delete = false";
                 using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
                 {
                     cmd.Parameters.AddWithValue("@username", username);
@@ -30,14 +30,17 @@ namespace SIFAT.Repositories
                             {
                                 user = new PemilikLahan();
                             }
-                            else
+                            else if (roleDb == "Buruh Tani")
                             {
                                 user = new BuruhTani();
+                            }
+                            else
+                            {
+                                throw new InvalidOperationException($"Role pengguna tidak dikenali: '{roleDb}'");
                             }
 
                             user.Id = Convert.ToInt32(reader["id"]);
                             user.Username = reader["username"].ToString();
-                            user.Password = reader["password"].ToString();
                             user.NamaLengkap = reader["nama_lengkap"].ToString();
                         }
                     }
@@ -46,29 +49,30 @@ namespace SIFAT.Repositories
             return user;
         }
 
-        public void Insert(Pengguna pengguna)
+        public void InsertBuruh(BuruhTani buruh)
         {
             using (NpgsqlConnection conn = Koneksi.GetConnection())
             {
                 conn.Open();
-                string query = "INSERT INTO pengguna (username, password, nama_lengkap, role) VALUES (@username, @password, @nama, 'Buruh Tani')";
+                string query = "INSERT INTO pengguna (username, password, nama_lengkap, role) VALUES (@username, @password, @nama, @role)";
                 using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
                 {
-                    cmd.Parameters.AddWithValue("@username", pengguna.Username);
-                    cmd.Parameters.AddWithValue("@password", pengguna.Password);
-                    cmd.Parameters.AddWithValue("@nama", pengguna.NamaLengkap);
+                    cmd.Parameters.AddWithValue("@username", buruh.Username);
+                    cmd.Parameters.AddWithValue("@password", buruh.Password);
+                    cmd.Parameters.AddWithValue("@nama", buruh.NamaLengkap);
+                    cmd.Parameters.AddWithValue("@role", buruh.Role);
                     cmd.ExecuteNonQuery();
                 }
             }
         }
 
-        public List<Pengguna> GetAll()
+        public List<BuruhTani> GetAllBuruh()
         {
-            List<Pengguna> list = new List<Pengguna>();
+            List<BuruhTani> list = new List<BuruhTani>();
             using (NpgsqlConnection conn = Koneksi.GetConnection())
             {
                 conn.Open();
-                string query = "SELECT id, username, password, nama_lengkap, role FROM pengguna WHERE role = 'Buruh Tani' AND is_delete = false ORDER BY id DESC";
+                string query = "SELECT id, username, nama_lengkap FROM pengguna WHERE role = 'Buruh Tani' AND is_delete = false ORDER BY id DESC";
                 using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
                 {
                     using (NpgsqlDataReader reader = cmd.ExecuteReader())
@@ -79,7 +83,6 @@ namespace SIFAT.Repositories
                             {
                                 Id = Convert.ToInt32(reader["id"]),
                                 Username = reader["username"].ToString(),
-                                Password = reader["password"].ToString(),
                                 NamaLengkap = reader["nama_lengkap"].ToString()
                             });
                         }
@@ -105,36 +108,36 @@ namespace SIFAT.Repositories
             }
         }
 
-        public void Update(Pengguna pengguna)
+        public void UpdateBuruh(BuruhTani buruh)
         {
             using (NpgsqlConnection conn = Koneksi.GetConnection())
             {
                 conn.Open();
-                bool ubahPassword = !string.IsNullOrWhiteSpace(pengguna.Password);
+                bool ubahPassword = !string.IsNullOrWhiteSpace(buruh.Password);
                 string query = ubahPassword
-                    ? "UPDATE pengguna SET username = @username, password = @password, nama_lengkap = @nama WHERE id = @id"
-                    : "UPDATE pengguna SET username = @username, nama_lengkap = @nama WHERE id = @id";
+                    ? "UPDATE pengguna SET username = @username, password = @password, nama_lengkap = @nama WHERE id = @id AND role = 'Buruh Tani'"
+                    : "UPDATE pengguna SET username = @username, nama_lengkap = @nama WHERE id = @id AND role = 'Buruh Tani'";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
                 {
-                    cmd.Parameters.AddWithValue("@username", pengguna.Username);
+                    cmd.Parameters.AddWithValue("@username", buruh.Username);
                     if (ubahPassword)
                     {
-                        cmd.Parameters.AddWithValue("@password", pengguna.Password);
+                        cmd.Parameters.AddWithValue("@password", buruh.Password);
                     }
-                    cmd.Parameters.AddWithValue("@nama", pengguna.NamaLengkap);
-                    cmd.Parameters.AddWithValue("@id", pengguna.Id);
+                    cmd.Parameters.AddWithValue("@nama", buruh.NamaLengkap);
+                    cmd.Parameters.AddWithValue("@id", buruh.Id);
                     cmd.ExecuteNonQuery();
                 }
             }
         }
 
-        public void Delete(int id)
+        public void DeleteBuruh(int id)
         {
             using (NpgsqlConnection conn = Koneksi.GetConnection())
             {
                 conn.Open();
-                string query = "UPDATE pengguna SET is_delete = true WHERE id = @id";
+                string query = "UPDATE pengguna SET is_delete = true WHERE id = @id AND role = 'Buruh Tani'";
                 using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
                 {
                     cmd.Parameters.AddWithValue("@id", id);

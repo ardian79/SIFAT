@@ -12,18 +12,16 @@ namespace SIFAT.Views
 {
     public partial class FormLahan : Form
     {
-        private LahanController _controller = new LahanController();
+        private readonly LahanController _controller = new LahanController();
         private int _selectedId = 0;
 
         public FormLahan()
         {
             InitializeComponent();
-            this.TopLevel = false;
-            this.FormBorderStyle = FormBorderStyle.None;
-            this.Dock = DockStyle.Fill;
             this.ForeColor = Color.Black;
 
             colLuas.DefaultCellStyle.Format = "0.##";
+            dgvLahan.DataBindingComplete += (s, e) => dgvLahan.ClearSelection();
 
             LoadData();
         }
@@ -72,7 +70,7 @@ namespace SIFAT.Views
                 {
                     MessageBox.Show("Data Lahan berhasil ditambahkan!", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     LoadData();
-                    btnResetLahan_Click(null, null);
+                    ResetForm();
                 }
                 else
                 {
@@ -100,7 +98,7 @@ namespace SIFAT.Views
                 {
                     MessageBox.Show("Data Lahan berhasil diubah!", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     LoadData();
-                    btnResetLahan_Click(null, null);
+                    ResetForm();
                 }
                 else
                 {
@@ -129,7 +127,7 @@ namespace SIFAT.Views
                     _controller.HapusLahan(_selectedId);
                     MessageBox.Show("Data Lahan berhasil dihapus!", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     LoadData();
-                    btnResetLahan_Click(null, null);
+                    ResetForm();
                 }
                 catch (Exception ex)
                 {
@@ -139,6 +137,11 @@ namespace SIFAT.Views
         }
 
         private void btnResetLahan_Click(object sender, EventArgs e)
+        {
+            ResetForm();
+        }
+
+        private void ResetForm()
         {
             _selectedId = 0;
             txtNamaLahan.Clear();

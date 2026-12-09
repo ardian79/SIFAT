@@ -12,21 +12,19 @@ namespace SIFAT.Views
 {
     public partial class FormBudidayaTebu : Form
     {
-        private BudidayaTebuController _controller = new BudidayaTebuController();
-        private Pengguna _userLogin;
+        private readonly BudidayaTebuController _controller = new BudidayaTebuController();
+        private readonly Pengguna _userLogin;
         private int _selectedId = 0;
 
         public FormBudidayaTebu(Pengguna user)
         {
             InitializeComponent();
-            this.TopLevel = false;
-            this.FormBorderStyle = FormBorderStyle.None;
-            this.Dock = DockStyle.Fill;
             this.ForeColor = Color.Black;
 
             colTglTanam.DefaultCellStyle.Format = "dd/MMM/yyyy";
             colTglPanen.DefaultCellStyle.Format = "dd/MMM/yyyy";
             colJumlah.DefaultCellStyle.Format = "N0";
+            dgvBudidayaTebu.DataBindingComplete += (s, e) => dgvBudidayaTebu.ClearSelection();
 
             _userLogin = user;
 
@@ -98,10 +96,10 @@ namespace SIFAT.Views
             dgvBudidayaTebu.Height = totalHeight;
         }
 
-        private void checkBox1_CheckedChanged(object sender, EventArgs e)
+        private void chkSudahPanen_CheckedChanged(object sender, EventArgs e)
         {
-            dtpTanggalPanen.Enabled = checkBox1.Checked;
-            string targetStatus = checkBox1.Checked ? "Panen" : "Masa Tanam";
+            dtpTanggalPanen.Enabled = chkSudahPanen.Checked;
+            string targetStatus = chkSudahPanen.Checked ? "Panen" : "Masa Tanam";
             if (cmbStatusBudidaya.SelectedItem?.ToString() != targetStatus)
             {
                 cmbStatusBudidaya.SelectedItem = targetStatus;
@@ -113,9 +111,9 @@ namespace SIFAT.Views
             if (cmbStatusBudidaya.SelectedItem == null) return;
 
             bool isPanen = cmbStatusBudidaya.SelectedItem.ToString() == "Panen";
-            if (checkBox1.Checked != isPanen)
+            if (chkSudahPanen.Checked != isPanen)
             {
-                checkBox1.Checked = isPanen;
+                chkSudahPanen.Checked = isPanen;
             }
         }
 
@@ -131,13 +129,13 @@ namespace SIFAT.Views
             {
                 int idLahan = Convert.ToInt32(cmbLahanBudidaya.SelectedValue);
                 string status = cmbStatusBudidaya.SelectedItem?.ToString() ?? "Masa Tanam";
-                string pesan = _controller.TambahBudidaya(idLahan, _userLogin.Id, dtpTanggalTanam.Value, checkBox1.Checked, dtpTanggalPanen.Value, txtJumlahtebu.Text, status);
+                string pesan = _controller.TambahBudidaya(idLahan, _userLogin.Id, dtpTanggalTanam.Value, chkSudahPanen.Checked, dtpTanggalPanen.Value, txtJumlahTebu.Text, status);
 
                 if (pesan == "OK")
                 {
                     MessageBox.Show("Data Budidaya berhasil ditambahkan!", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     LoadData();
-                    btnResetBudidayaTebu_Click(null, null);
+                    ResetForm();
                 }
                 else
                 {
@@ -168,13 +166,13 @@ namespace SIFAT.Views
             {
                 int idLahan = Convert.ToInt32(cmbLahanBudidaya.SelectedValue);
                 string status = cmbStatusBudidaya.SelectedItem?.ToString() ?? "Masa Tanam";
-                string pesan = _controller.UbahBudidaya(_selectedId, idLahan, dtpTanggalTanam.Value, checkBox1.Checked, dtpTanggalPanen.Value, txtJumlahtebu.Text, status);
+                string pesan = _controller.UbahBudidaya(_selectedId, idLahan, dtpTanggalTanam.Value, chkSudahPanen.Checked, dtpTanggalPanen.Value, txtJumlahTebu.Text, status);
 
                 if (pesan == "OK")
                 {
                     MessageBox.Show("Data Budidaya berhasil diubah!", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     LoadData();
-                    btnResetBudidayaTebu_Click(null, null);
+                    ResetForm();
                 }
                 else
                 {
@@ -203,7 +201,7 @@ namespace SIFAT.Views
                     _controller.HapusBudidaya(_selectedId);
                     MessageBox.Show("Data berhasil dihapus!", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     LoadData();
-                    btnResetBudidayaTebu_Click(null, null);
+                    ResetForm();
                 }
                 catch (Exception ex)
                 {
@@ -214,12 +212,17 @@ namespace SIFAT.Views
 
         private void btnResetBudidayaTebu_Click(object sender, EventArgs e)
         {
+            ResetForm();
+        }
+
+        private void ResetForm()
+        {
             _selectedId = 0;
             if (cmbLahanBudidaya.Items.Count > 0) cmbLahanBudidaya.SelectedIndex = 0;
             dtpTanggalTanam.Value = DateTime.Now;
-            checkBox1.Checked = false;
+            chkSudahPanen.Checked = false;
             dtpTanggalPanen.Value = DateTime.Now;
-            txtJumlahtebu.Clear();
+            txtJumlahTebu.Clear();
             cmbStatusBudidaya.SelectedIndex = 0;
             dgvBudidayaTebu.ClearSelection();
         }
@@ -244,15 +247,15 @@ namespace SIFAT.Views
 
                 if (row.Cells["colTglPanen"].Value != null && row.Cells["colTglPanen"].Value != DBNull.Value)
                 {
-                    checkBox1.Checked = true;
+                    chkSudahPanen.Checked = true;
                     dtpTanggalPanen.Value = Convert.ToDateTime(row.Cells["colTglPanen"].Value);
                 }
                 else
                 {
-                    checkBox1.Checked = false;
+                    chkSudahPanen.Checked = false;
                 }
 
-                txtJumlahtebu.Text = row.Cells["colJumlah"].Value?.ToString() ?? string.Empty;
+                txtJumlahTebu.Text = row.Cells["colJumlah"].Value?.ToString() ?? string.Empty;
                 cmbStatusBudidaya.SelectedItem = row.Cells["colStatus"].Value?.ToString();
             }
         }

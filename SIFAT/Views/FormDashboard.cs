@@ -12,15 +12,12 @@ namespace SIFAT.Views
 {
     public partial class FormDashboard : Form
     {
-        private DashboardController _controller = new DashboardController();
-        private Pengguna _userLogin;
+        private readonly DashboardController _controller = new DashboardController();
+        private readonly Pengguna _userLogin;
 
         public FormDashboard(Pengguna user)
         {
             InitializeComponent();
-            this.TopLevel = false;
-            this.FormBorderStyle = FormBorderStyle.None;
-            this.Dock = DockStyle.Fill;
             this.ForeColor = Color.Black;
 
             _userLogin = user;
@@ -44,9 +41,7 @@ namespace SIFAT.Views
         {
             try
             {
-                decimal pemasukan = _controller.GetTotalPemasukan();
-                decimal pengeluaran = _controller.GetTotalPengeluaran();
-                decimal saldo = pemasukan - pengeluaran;
+                (decimal pemasukan, decimal pengeluaran, decimal saldo) = _controller.GetRingkasanKeuangan();
 
                 lblTotalPemasukan.Text = "Rp " + pemasukan.ToString("N0");
                 lblTotalPengeluaran.Text = "Rp " + pengeluaran.ToString("N0");

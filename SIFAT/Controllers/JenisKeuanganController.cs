@@ -8,14 +8,12 @@ namespace SIFAT.Controllers
 {
     public class JenisKeuanganController
     {
-        private JenisKeuanganRepository _repo = new JenisKeuanganRepository();
+        private readonly JenisKeuanganRepository _repo = new JenisKeuanganRepository();
 
         public string TambahJenis(string nama, string kategori)
         {
-            if (string.IsNullOrWhiteSpace(nama) || string.IsNullOrWhiteSpace(kategori))
-            {
-                return "Nama Jenis dan Kategori wajib diisi!";
-            }
+            string validasi = ValidasiJenis(nama, kategori);
+            if (validasi != "OK") return validasi;
 
             JenisKeuangan jenisBaru = new JenisKeuangan
             {
@@ -29,10 +27,8 @@ namespace SIFAT.Controllers
 
         public string UbahJenis(int id, string nama, string kategori)
         {
-            if (string.IsNullOrWhiteSpace(nama) || string.IsNullOrWhiteSpace(kategori))
-            {
-                return "Nama Jenis dan Kategori wajib diisi!";
-            }
+            string validasi = ValidasiJenis(nama, kategori);
+            if (validasi != "OK") return validasi;
 
             JenisKeuangan jenisEdit = new JenisKeuangan
             {
@@ -42,6 +38,16 @@ namespace SIFAT.Controllers
             };
 
             _repo.Update(jenisEdit);
+            return "OK";
+        }
+
+        private string ValidasiJenis(string nama, string kategori)
+        {
+            if (string.IsNullOrWhiteSpace(nama) || string.IsNullOrWhiteSpace(kategori))
+            {
+                return "Nama Jenis dan Kategori wajib diisi!";
+            }
+
             return "OK";
         }
 

@@ -12,20 +12,18 @@ namespace SIFAT.Views
 {
     public partial class FormJenisKeuangan : Form
     {
-        private JenisKeuanganController _controller = new JenisKeuanganController();
+        private readonly JenisKeuanganController _controller = new JenisKeuanganController();
         private int _selectedId = 0;
 
         public FormJenisKeuangan()
         {
             InitializeComponent();
-            this.TopLevel = false;
-            this.FormBorderStyle = FormBorderStyle.None;
-            this.Dock = DockStyle.Fill;
             this.ForeColor = Color.Black;
 
             cmbKategoriJenis.Items.Clear();
             cmbKategoriJenis.Items.AddRange(new string[] { "Pemasukan", "Pengeluaran" });
             cmbKategoriJenis.SelectedIndex = 1;
+            dgvJenisKeuangan.DataBindingComplete += (s, e) => dgvJenisKeuangan.ClearSelection();
 
             LoadData();
         }
@@ -75,7 +73,7 @@ namespace SIFAT.Views
                 {
                     MessageBox.Show("Data Jenis Keuangan berhasil ditambahkan!", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     LoadData();
-                    btnResetJenisKeuangan_Click(null, null);
+                    ResetForm();
                 }
                 else
                 {
@@ -104,7 +102,7 @@ namespace SIFAT.Views
                 {
                     MessageBox.Show("Data Jenis Keuangan berhasil diubah!", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     LoadData();
-                    btnResetJenisKeuangan_Click(null, null);
+                    ResetForm();
                 }
                 else
                 {
@@ -133,7 +131,7 @@ namespace SIFAT.Views
                     _controller.HapusJenis(_selectedId);
                     MessageBox.Show("Data berhasil dihapus!", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     LoadData();
-                    btnResetJenisKeuangan_Click(null, null);
+                    ResetForm();
                 }
                 catch (Exception ex)
                 {
@@ -143,6 +141,11 @@ namespace SIFAT.Views
         }
 
         private void btnResetJenisKeuangan_Click(object sender, EventArgs e)
+        {
+            ResetForm();
+        }
+
+        private void ResetForm()
         {
             _selectedId = 0;
             txtNamaJenis.Clear();

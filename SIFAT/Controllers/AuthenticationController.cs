@@ -8,7 +8,7 @@ namespace SIFAT.Controllers
 {
     public class AuthenticationController
     {
-        private PenggunaRepository _repo = new PenggunaRepository();
+        private readonly PenggunaRepository _repo = new PenggunaRepository();
 
         public string Login(string username, string password, out Pengguna userLogin)
         {

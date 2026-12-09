@@ -12,20 +12,18 @@ namespace SIFAT.Views
 {
     public partial class FormKeuangan : Form
     {
-        private KeuanganController _controller = new KeuanganController();
-        private Pengguna _userLogin;
+        private readonly KeuanganController _controller = new KeuanganController();
+        private readonly Pengguna _userLogin;
         private int _selectedId = 0;
 
         public FormKeuangan(Pengguna user)
         {
             InitializeComponent();
-            this.TopLevel = false;
-            this.FormBorderStyle = FormBorderStyle.None;
-            this.Dock = DockStyle.Fill;
             this.ForeColor = Color.Black;
 
             colJumlah.DefaultCellStyle.Format = "N0";
             colTanggal.DefaultCellStyle.Format = "dd/MMM/yyyy";
+            dgvKeuangan.DataBindingComplete += (s, e) => dgvKeuangan.ClearSelection();
 
             _userLogin = user;
 
@@ -105,7 +103,7 @@ namespace SIFAT.Views
                 {
                     MessageBox.Show("Transaksi berhasil dicatat!", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     LoadData();
-                    btnResetKeuangan_Click(null, null);
+                    ResetForm();
                 }
                 else
                 {
@@ -141,7 +139,7 @@ namespace SIFAT.Views
                 {
                     MessageBox.Show("Transaksi berhasil diubah!", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     LoadData();
-                    btnResetKeuangan_Click(null, null);
+                    ResetForm();
                 }
                 else
                 {
@@ -170,7 +168,7 @@ namespace SIFAT.Views
                     _controller.HapusKeuangan(_selectedId);
                     MessageBox.Show("Transaksi berhasil dihapus!", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     LoadData();
-                    btnResetKeuangan_Click(null, null);
+                    ResetForm();
                 }
                 catch (Exception ex)
                 {
@@ -180,6 +178,11 @@ namespace SIFAT.Views
         }
 
         private void btnResetKeuangan_Click(object sender, EventArgs e)
+        {
+            ResetForm();
+        }
+
+        private void ResetForm()
         {
             _selectedId = 0;
             dtpTanggalKeuangan.Value = DateTime.Now;

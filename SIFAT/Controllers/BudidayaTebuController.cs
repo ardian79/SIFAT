@@ -8,8 +8,8 @@ namespace SIFAT.Controllers
 {
     public class BudidayaTebuController
     {
-        private BudidayaTebuRepository _repo = new BudidayaTebuRepository();
-        private LahanRepository _repoLahan = new LahanRepository();
+        private readonly BudidayaTebuRepository _repo = new BudidayaTebuRepository();
+        private readonly LahanRepository _repoLahan = new LahanRepository();
 
         public string TambahBudidaya(int idLahan, int idPengguna, DateTime tglTanam, bool sudahPanen, DateTime tglPanen, string jumlahStr, string status)
         {

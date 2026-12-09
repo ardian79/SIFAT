@@ -42,7 +42,7 @@
             panelInputBudidayaTebu = new Panel();
             dtpTanggalPanen = new DateTimePicker();
             labelTanggalPanen = new Label();
-            checkBox1 = new CheckBox();
+            chkSudahPanen = new CheckBox();
             cmbStatusBudidaya = new ComboBox();
             label2 = new Label();
             cmbLahanBudidaya = new ComboBox();
@@ -52,7 +52,7 @@
             btnHapusBudidayaTebu = new Button();
             btnUbahBudidayaTebu = new Button();
             btnTambahBudidayaTebu = new Button();
-            txtJumlahtebu = new TextBox();
+            txtJumlahTebu = new TextBox();
             labelJumlahTebu = new Label();
             labelPilihLahan = new Label();
             labelBudidayaTebu = new Label();
@@ -167,7 +167,7 @@
             panelInputBudidayaTebu.BackColor = Color.Transparent;
             panelInputBudidayaTebu.Controls.Add(dtpTanggalPanen);
             panelInputBudidayaTebu.Controls.Add(labelTanggalPanen);
-            panelInputBudidayaTebu.Controls.Add(checkBox1);
+            panelInputBudidayaTebu.Controls.Add(chkSudahPanen);
             panelInputBudidayaTebu.Controls.Add(cmbStatusBudidaya);
             panelInputBudidayaTebu.Controls.Add(label2);
             panelInputBudidayaTebu.Controls.Add(cmbLahanBudidaya);
@@ -177,7 +177,7 @@
             panelInputBudidayaTebu.Controls.Add(btnHapusBudidayaTebu);
             panelInputBudidayaTebu.Controls.Add(btnUbahBudidayaTebu);
             panelInputBudidayaTebu.Controls.Add(btnTambahBudidayaTebu);
-            panelInputBudidayaTebu.Controls.Add(txtJumlahtebu);
+            panelInputBudidayaTebu.Controls.Add(txtJumlahTebu);
             panelInputBudidayaTebu.Controls.Add(labelJumlahTebu);
             panelInputBudidayaTebu.Controls.Add(labelPilihLahan);
             panelInputBudidayaTebu.Location = new Point(24, 45);
@@ -206,17 +206,17 @@
             labelTanggalPanen.TabIndex = 19;
             labelTanggalPanen.Text = "Tanggal Panen";
             // 
-            // checkBox1
+            // chkSudahPanen
             // 
-            checkBox1.AutoSize = true;
-            checkBox1.Location = new Point(272, 95);
-            checkBox1.Margin = new Padding(3, 2, 3, 2);
-            checkBox1.Name = "checkBox1";
-            checkBox1.Size = new Size(100, 19);
-            checkBox1.TabIndex = 4;
-            checkBox1.Text = "Sudah Panen?";
-            checkBox1.UseVisualStyleBackColor = true;
-            checkBox1.CheckedChanged += checkBox1_CheckedChanged;
+            chkSudahPanen.AutoSize = true;
+            chkSudahPanen.Location = new Point(272, 95);
+            chkSudahPanen.Margin = new Padding(3, 2, 3, 2);
+            chkSudahPanen.Name = "chkSudahPanen";
+            chkSudahPanen.Size = new Size(100, 19);
+            chkSudahPanen.TabIndex = 4;
+            chkSudahPanen.Text = "Sudah Panen?";
+            chkSudahPanen.UseVisualStyleBackColor = true;
+            chkSudahPanen.CheckedChanged += chkSudahPanen_CheckedChanged;
             // 
             // cmbStatusBudidaya
             // 
@@ -329,16 +329,16 @@
             btnTambahBudidayaTebu.UseVisualStyleBackColor = false;
             btnTambahBudidayaTebu.Click += btnTambahBudidayaTebu_Click;
             // 
-            // txtJumlahtebu
+            // txtJumlahTebu
             // 
-            txtJumlahtebu.BackColor = Color.White;
-            txtJumlahtebu.BorderStyle = BorderStyle.FixedSingle;
-            txtJumlahtebu.ForeColor = Color.Black;
-            txtJumlahtebu.Location = new Point(237, 34);
-            txtJumlahtebu.Margin = new Padding(3, 2, 3, 2);
-            txtJumlahtebu.Name = "txtJumlahtebu";
-            txtJumlahtebu.Size = new Size(132, 23);
-            txtJumlahtebu.TabIndex = 1;
+            txtJumlahTebu.BackColor = Color.White;
+            txtJumlahTebu.BorderStyle = BorderStyle.FixedSingle;
+            txtJumlahTebu.ForeColor = Color.Black;
+            txtJumlahTebu.Location = new Point(237, 34);
+            txtJumlahTebu.Margin = new Padding(3, 2, 3, 2);
+            txtJumlahTebu.Name = "txtJumlahTebu";
+            txtJumlahTebu.Size = new Size(132, 23);
+            txtJumlahTebu.TabIndex = 1;
             // 
             // labelJumlahTebu
             // 
@@ -401,14 +401,14 @@
         private Button btnHapusBudidayaTebu;
         private Button btnUbahBudidayaTebu;
         private Button btnTambahBudidayaTebu;
-        private TextBox txtJumlahtebu;
+        private TextBox txtJumlahTebu;
         private Label labelJumlahTebu;
         private Label labelPilihLahan;
         private Label labelTanggalTanam;
         private Label labelBudidayaTebu;
         private ComboBox cmbStatusBudidaya;
         private Label label2;
-        private CheckBox checkBox1;
+        private CheckBox chkSudahPanen;
         private DateTimePicker dtpTanggalPanen;
         private Label labelTanggalPanen;
         private DataGridViewTextBoxColumn colLokasi;

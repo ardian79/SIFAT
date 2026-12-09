@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text;
 using SIFAT.Models;
 using SIFAT.Repositories;
@@ -8,7 +9,7 @@ namespace SIFAT.Controllers
 {
     public class LahanController
     {
-        private LahanRepository _repo = new LahanRepository();
+        private readonly LahanRepository _repo = new LahanRepository();
 
         public string TambahLahan(string nama, string luasStr, string catatan)
         {
@@ -52,12 +53,24 @@ namespace SIFAT.Controllers
                 return "Nama Lokasi dan Luas wajib diisi!";
             }
 
-            if (!decimal.TryParse(luasStr, out luas) || luas <= 0)
+            if (!TryParseDecimalAman(luasStr, out luas) || luas <= 0)
             {
                 return "Luas Lahan harus berupa angka lebih dari 0!";
             }
 
             return "OK";
+        }
+
+        private static bool TryParseDecimalAman(string input, out decimal hasil)
+        {
+            hasil = 0;
+            if (string.IsNullOrWhiteSpace(input)) return false;
+
+            string trimmed = input.Trim();
+            if (trimmed.Contains('.') && trimmed.Contains(',')) return false;
+
+            string normalized = trimmed.Replace(',', '.');
+            return decimal.TryParse(normalized, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out hasil);
         }
 
         public void HapusLahan(int id)

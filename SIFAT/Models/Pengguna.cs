@@ -6,19 +6,65 @@ namespace SIFAT.Models
 {
     public abstract class Pengguna
     {
+        private string _username;
+        private string _password;
+        private string _namaLengkap;
+
         public int Id { get; set; }
         public bool IsDelete { get; set; }
-        public string Username { get; set; }
-        public string Password { get; set; }
-        public string NamaLengkap { get; set; }
+
+        public string Username
+        {
+            get
+            {
+                return _username;
+            }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Username tidak boleh kosong!");
+                }
+                _username = value.Trim();
+            }
+        }
+
+        public string Password
+        {
+            get
+            {
+                return _password;
+            }
+            set
+            {
+                _password = value ?? string.Empty;
+            }
+        }
+
+        public string NamaLengkap
+        {
+            get
+            {
+                return _namaLengkap;
+            }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Nama lengkap tidak boleh kosong!");
+                }
+                _namaLengkap = value.Trim();
+            }
+        }
+
         public string Role { get; protected set; }
 
         public Pengguna()
         {
             IsDelete = false;
-            Username = string.Empty;
-            Password = string.Empty;
-            NamaLengkap = string.Empty;
+            _username = string.Empty;
+            _password = string.Empty;
+            _namaLengkap = string.Empty;
             Role = string.Empty;
         }
 

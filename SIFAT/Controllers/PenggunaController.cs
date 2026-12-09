@@ -8,7 +8,7 @@ namespace SIFAT.Controllers
 {
     public class PenggunaController
     {
-        private PenggunaRepository _repo = new PenggunaRepository();
+        private readonly PenggunaRepository _repo = new PenggunaRepository();
 
         public string TambahBuruh(string nama, string username, string password)
         {
@@ -25,8 +25,8 @@ namespace SIFAT.Controllers
                 return "Username sudah digunakan, silakan gunakan username lain!";
             }
 
-            Pengguna buruh = new BuruhTani(username, password, nama);
-            _repo.Insert(buruh);
+            BuruhTani buruh = new BuruhTani(username, password, nama);
+            _repo.InsertBuruh(buruh);
             return "OK";
         }
 
@@ -45,23 +45,23 @@ namespace SIFAT.Controllers
                 return "Username sudah digunakan oleh pengguna lain!";
             }
 
-            Pengguna buruh = new BuruhTani(username, password ?? string.Empty, nama)
+            BuruhTani buruh = new BuruhTani(username, password ?? string.Empty, nama)
             {
                 Id = id
             };
 
-            _repo.Update(buruh);
+            _repo.UpdateBuruh(buruh);
             return "OK";
         }
 
         public void NonaktifkanBuruh(int id)
         {
-            _repo.Delete(id);
+            _repo.DeleteBuruh(id);
         }
 
-        public List<Pengguna> GetAllBuruh()
+        public List<BuruhTani> GetAllBuruh()
         {
-            return _repo.GetAll();
+            return _repo.GetAllBuruh();
         }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text;
 using SIFAT.Models;
 using SIFAT.Repositories;
@@ -8,8 +9,8 @@ namespace SIFAT.Controllers
 {
     public class KeuanganController
     {
-        private KeuanganRepository _repoKeuangan = new KeuanganRepository();
-        private JenisKeuanganRepository _repoJenis = new JenisKeuanganRepository();
+        private readonly KeuanganRepository _repoKeuangan = new KeuanganRepository();
+        private readonly JenisKeuanganRepository _repoJenis = new JenisKeuanganRepository();
 
         public string TambahKeuangan(int idPengguna, int idJenis, DateTime tanggal, string jumlahStr, string keterangan)
         {
@@ -56,12 +57,24 @@ namespace SIFAT.Controllers
                 return "Jenis dan Jumlah wajib diisi!";
             }
 
-            if (!decimal.TryParse(jumlahStr, out jumlah) || jumlah <= 0)
+            if (!TryParseDecimalAman(jumlahStr, out jumlah) || jumlah <= 0)
             {
                 return "Jumlah harus berupa angka lebih dari 0!";
             }
 
             return "OK";
+        }
+
+        private static bool TryParseDecimalAman(string input, out decimal hasil)
+        {
+            hasil = 0;
+            if (string.IsNullOrWhiteSpace(input)) return false;
+
+            string trimmed = input.Trim();
+            if (trimmed.Contains('.') && trimmed.Contains(',')) return false;
+
+            string normalized = trimmed.Replace(',', '.');
+            return decimal.TryParse(normalized, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out hasil);
         }
 
         public void HapusKeuangan(int id)

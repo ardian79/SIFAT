@@ -50,7 +50,7 @@ namespace SIFAT.Repositories
                                 Id = Convert.ToInt32(reader["id"]),
                                 IdPengguna = Convert.ToInt32(reader["id_pengguna"]),
                                 IdJenisKeuangan = Convert.ToInt32(reader["id_jenis_keuangan"]),
-                                Tanggal = DateTime.Parse(reader["tanggal"].ToString()),
+                                Tanggal = reader.GetDateTime(reader.GetOrdinal("tanggal")),
                                 Jumlah = Convert.ToDecimal(reader["jumlah"]),
                                 Keterangan = reader["keterangan"].ToString(),
                                 NamaJenis = reader["nama_jenis"].ToString(),
