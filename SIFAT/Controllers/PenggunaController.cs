@@ -37,7 +37,7 @@ namespace SIFAT.Controllers
 
             if (string.IsNullOrWhiteSpace(nama) || string.IsNullOrWhiteSpace(username))
             {
-                return "Nama Lengkap dan Username wajib diisi! (Kosongkan Password jika tidak ingin mengubahnya)";
+                return "Nama Lengkap dan Username wajib diisi!";
             }
 
             if (_repo.IsUsernameExist(username, id))
