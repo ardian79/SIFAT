@@ -50,5 +50,12 @@ namespace SIFAT.Models
             _namaJenis = string.Empty;
             _kategori = string.Empty;
         }
+
+        public JenisKeuangan(string namaJenis, string kategori)
+        {
+            IsDelete = false;
+            NamaJenis = namaJenis;
+            Kategori = kategori;
+        }
     }
 }

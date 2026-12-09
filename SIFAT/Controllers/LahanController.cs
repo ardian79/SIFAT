@@ -16,12 +16,7 @@ namespace SIFAT.Controllers
             string validasi = ValidasiLahan(nama, luasStr, out decimal luas);
             if (validasi != "OK") return validasi;
 
-            Lahan lahanBaru = new Lahan
-            {
-                NamaLokasi = nama.Trim(),
-                LuasLahan = luas,
-                Catatan = catatan?.Trim() ?? string.Empty
-            };
+            Lahan lahanBaru = new Lahan(nama, luas, catatan);
 
             _repo.Insert(lahanBaru);
             return "OK";
@@ -32,12 +27,9 @@ namespace SIFAT.Controllers
             string validasi = ValidasiLahan(nama, luasStr, out decimal luas);
             if (validasi != "OK") return validasi;
 
-            Lahan lahanEdit = new Lahan
+            Lahan lahanEdit = new Lahan(nama, luas, catatan)
             {
-                Id = id,
-                NamaLokasi = nama.Trim(),
-                LuasLahan = luas,
-                Catatan = catatan?.Trim() ?? string.Empty
+                Id = id
             };
 
             _repo.Update(lahanEdit);

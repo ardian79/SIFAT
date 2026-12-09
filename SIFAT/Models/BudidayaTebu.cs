@@ -58,5 +58,18 @@ namespace SIFAT.Models
             NamaLokasi = string.Empty;
             NamaPengguna = string.Empty;
         }
+
+        public BudidayaTebu(int idLahan, int idPengguna, DateTime tanggalTanam, DateTime? tanggalPanen, int jumlahTebu, string status)
+        {
+            IsDelete = false;
+            IdLahan = idLahan;
+            IdPengguna = idPengguna;
+            TanggalTanam = tanggalTanam;
+            TanggalPanen = tanggalPanen;
+            JumlahTebu = jumlahTebu;
+            Status = status;
+            NamaLokasi = string.Empty;
+            NamaPengguna = string.Empty;
+        }
     }
 }

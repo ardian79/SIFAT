@@ -55,5 +55,18 @@ namespace SIFAT.Models
             Kategori = string.Empty;
             NamaPengguna = string.Empty;
         }
+
+        public Keuangan(int idPengguna, int idJenisKeuangan, DateTime tanggal, decimal jumlah, string keterangan)
+        {
+            IsDelete = false;
+            IdPengguna = idPengguna;
+            IdJenisKeuangan = idJenisKeuangan;
+            Tanggal = tanggal;
+            Jumlah = jumlah;
+            Keterangan = keterangan;
+            NamaJenis = string.Empty;
+            Kategori = string.Empty;
+            NamaPengguna = string.Empty;
+        }
     }
 }

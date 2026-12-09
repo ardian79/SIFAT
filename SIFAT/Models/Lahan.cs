@@ -63,5 +63,13 @@ namespace SIFAT.Models
             _namaLokasi = string.Empty;
             _catatan = string.Empty;
         }
+
+        public Lahan(string namaLokasi, decimal luasLahan, string catatan)
+        {
+            IsDelete = false;
+            NamaLokasi = namaLokasi;
+            LuasLahan = luasLahan;
+            Catatan = catatan;
+        }
     }
 }

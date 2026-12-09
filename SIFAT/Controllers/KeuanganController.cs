@@ -17,14 +17,7 @@ namespace SIFAT.Controllers
             string validasi = ValidasiKeuangan(idJenis, jumlahStr, out decimal jumlah);
             if (validasi != "OK") return validasi;
 
-            Keuangan trx = new Keuangan
-            {
-                IdPengguna = idPengguna,
-                IdJenisKeuangan = idJenis,
-                Tanggal = tanggal,
-                Jumlah = jumlah,
-                Keterangan = keterangan?.Trim() ?? string.Empty
-            };
+            Keuangan trx = new Keuangan(idPengguna, idJenis, tanggal, jumlah, keterangan);
 
             _repoKeuangan.Insert(trx);
             return "OK";
@@ -35,13 +28,9 @@ namespace SIFAT.Controllers
             string validasi = ValidasiKeuangan(idJenis, jumlahStr, out decimal jumlah);
             if (validasi != "OK") return validasi;
 
-            Keuangan trx = new Keuangan
+            Keuangan trx = new Keuangan(0, idJenis, tanggal, jumlah, keterangan)
             {
-                Id = id,
-                IdJenisKeuangan = idJenis,
-                Tanggal = tanggal,
-                Jumlah = jumlah,
-                Keterangan = keterangan?.Trim() ?? string.Empty
+                Id = id
             };
 
             _repoKeuangan.Update(trx);

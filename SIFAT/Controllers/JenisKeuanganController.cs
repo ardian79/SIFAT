@@ -15,11 +15,7 @@ namespace SIFAT.Controllers
             string validasi = ValidasiJenis(nama, kategori);
             if (validasi != "OK") return validasi;
 
-            JenisKeuangan jenisBaru = new JenisKeuangan
-            {
-                NamaJenis = nama.Trim(),
-                Kategori = kategori
-            };
+            JenisKeuangan jenisBaru = new JenisKeuangan(nama, kategori);
 
             _repo.Insert(jenisBaru);
             return "OK";
@@ -30,11 +26,9 @@ namespace SIFAT.Controllers
             string validasi = ValidasiJenis(nama, kategori);
             if (validasi != "OK") return validasi;
 
-            JenisKeuangan jenisEdit = new JenisKeuangan
+            JenisKeuangan jenisEdit = new JenisKeuangan(nama, kategori)
             {
-                Id = id,
-                NamaJenis = nama.Trim(),
-                Kategori = kategori
+                Id = id
             };
 
             _repo.Update(jenisEdit);

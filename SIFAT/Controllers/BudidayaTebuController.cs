@@ -16,15 +16,7 @@ namespace SIFAT.Controllers
             string validasi = ValidasiBudidaya(idLahan, tglTanam, sudahPanen, tglPanen, jumlahStr, status, out int jumlah);
             if (validasi != "OK") return validasi;
 
-            BudidayaTebu data = new BudidayaTebu
-            {
-                IdLahan = idLahan,
-                IdPengguna = idPengguna,
-                TanggalTanam = tglTanam,
-                TanggalPanen = sudahPanen ? tglPanen : (DateTime?)null,
-                JumlahTebu = jumlah,
-                Status = status
-            };
+            BudidayaTebu data = new BudidayaTebu(idLahan, idPengguna, tglTanam, sudahPanen ? tglPanen : (DateTime?)null, jumlah, status);
 
             _repo.Insert(data);
             return "OK";
@@ -35,14 +27,9 @@ namespace SIFAT.Controllers
             string validasi = ValidasiBudidaya(idLahan, tglTanam, sudahPanen, tglPanen, jumlahStr, status, out int jumlah);
             if (validasi != "OK") return validasi;
 
-            BudidayaTebu data = new BudidayaTebu
+            BudidayaTebu data = new BudidayaTebu(idLahan, 0, tglTanam, sudahPanen ? tglPanen : (DateTime?)null, jumlah, status)
             {
-                Id = id,
-                IdLahan = idLahan,
-                TanggalTanam = tglTanam,
-                TanggalPanen = sudahPanen ? tglPanen : (DateTime?)null,
-                JumlahTebu = jumlah,
-                Status = status
+                Id = id
             };
 
             _repo.Update(data);
