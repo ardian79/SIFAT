@@ -25,8 +25,8 @@ namespace SIFAT.Controllers
                 return "Username sudah digunakan, silakan gunakan username lain!";
             }
 
-            BuruhTani buruh = new BuruhTani(username, password, nama);
-            _repo.InsertBuruh(buruh);
+            BuruhTani buruhBaru = new BuruhTani(username, password, nama);
+            _repo.InsertBuruh(buruhBaru);
             return "OK";
         }
 
@@ -45,12 +45,12 @@ namespace SIFAT.Controllers
                 return "Username sudah digunakan oleh pengguna lain!";
             }
 
-            BuruhTani buruh = new BuruhTani(username, password ?? string.Empty, nama)
+            BuruhTani buruhEdit = new BuruhTani(username, password ?? string.Empty, nama)
             {
                 Id = id
             };
 
-            _repo.UpdateBuruh(buruh);
+            _repo.UpdateBuruh(buruhEdit);
             return "OK";
         }
 
